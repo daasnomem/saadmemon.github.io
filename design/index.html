@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Saad Memon</title>
+<meta name="description" content="Saad Memon, product designer. Software for people at work: what it shows them, when, and how it sounds.">
+<meta property="og:title" content="Saad Memon · product designer">
+<meta property="og:description" content="QAITI, ORBIT, DIRECTOR, PICK, an investor portal and music.worlds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#F2F0EB; --paper2:#EAE7E0; --ink:#17171A; --ink2:#3A3A3E; --muted:#74726C; --line:#D6D2C8;
+  --sig:#B8402A;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --w:1240px; --pad:clamp(18px,4vw,48px);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--sig);outline-offset:3px;border-radius:2px}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:var(--w);margin:0 auto;padding-inline:var(--pad)}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:8px;vertical-align:1px}
+.st-live{color:#2F7A4B}.st-dev{color:var(--sig)}.st-proto{color:#5A5A8C}.st-wip{color:#9A6B14}.st-off{color:var(--muted)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
+.bar.on{border-bottom-color:var(--line)}
+.bar .wrap{display:flex;align-items:center;height:56px;gap:24px}
+.bar .nm{white-space:nowrap;font-family:var(--serif);font-size:19px;text-decoration:none;margin-right:auto;letter-spacing:-.01em}
+.bar nav{display:flex;gap:22px}
+.bar nav a{font-size:14px;text-decoration:none;color:var(--ink2)}
+.bar nav a:hover{color:var(--ink)}
+@media (max-width:520px){.bar nav{gap:14px}.bar nav a{font-size:13px}.bar nav a[href="#approach"]{display:none}}
+
+/* opening */
+.open{padding-block:clamp(56px,11vw,150px) clamp(40px,6vw,72px)}
+.thesis{font-family:var(--serif);font-weight:300;font-size:clamp(34px,5.6vw,76px);line-height:1.04;letter-spacing:-.025em;max-width:16.5em}
+.thesis em{font-style:italic;font-weight:300}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:clamp(24px,3vw,36px)}
+.meta span{font-size:15px;color:var(--ink2)}
+
+/* index */
+.idx{border-top:1px solid var(--ink);margin-top:clamp(40px,6vw,80px)}
+.idx a{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1fr) 170px;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s ease,background .25s}
+.idx a:hover{padding-left:10px;background:var(--paper2)}
+.idx .n{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.idx .t{font-family:var(--serif);font-size:clamp(22px,2.2vw,28px);letter-spacing:-.015em;line-height:1.1}
+.idx .d{color:var(--ink2);font-size:15px}
+.idx .c{color:var(--muted);font-size:14px}
+.idx .s{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;text-align:right}
+@media (max-width:860px){.idx a{grid-template-columns:34px minmax(0,1fr) auto}.idx .d,.idx .c{display:none}}
+
+/* project shell */
+.proj{padding-block:clamp(72px,10vw,140px)}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.ph .lab{display:flex;gap:14px;flex-wrap:wrap}
+.ph h2{font-family:var(--serif);font-weight:400;font-size:clamp(52px,8vw,112px);letter-spacing:-.035em;line-height:.9;margin-top:14px}
+.ph .lead{font-family:var(--serif);font-size:clamp(20px,2vw,26px);line-height:1.3;letter-spacing:-.01em;max-width:30ch}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+.facts div{padding:12px 16px 0 0}
+.facts div+div{padding-left:16px;border-left:1px solid var(--line)}
+.facts dt{margin:0}
+.facts dd{margin:6px 0 0;font-size:15px}
+@media (max-width:860px){.ph{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){padding-left:0;border-left:0}.facts div{padding-bottom:12px}}
+.note{font-size:13.5px;color:var(--muted);max-width:70ch}
+.lnk{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.lnk:hover{color:var(--sig)}
+
+/* QAITI */
+.q-sheet{margin-top:clamp(36px,5vw,64px)}
+.q-frame{position:relative;background:#fff;border:1px solid var(--line);aspect-ratio:1536/685;overflow:hidden}
+.q-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
+.q-frame img.on{opacity:1}
+.q-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.q-tabs button{background:none;border:0;border-right:1px solid var(--line);padding:14px 14px 13px;text-align:left;display:flex;flex-direction:column;gap:4px;position:relative}
+.q-tabs button:last-child{border-right:0}
+.q-tabs button::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:transparent}
+.q-tabs button[aria-selected="true"]::before{background:var(--ink)}
+.q-tabs b{font-weight:500;font-size:15px}
+.q-tabs span{font-size:13px;color:var(--muted);line-height:1.35}
+.q-tabs button[aria-selected="false"] b{color:var(--muted)}
+.q-foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:baseline;margin-top:18px}
+@media (max-width:760px){.q-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.q-tabs button{border-bottom:1px solid var(--line)}.q-tabs span{display:none}}
+
+/* ORBIT */
+.orbit{background:#F7F7F3;border-block:1px solid var(--line)}
+.o-bet{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px);margin-top:clamp(40px,6vw,80px)}
+.o-bet p.q{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.3vw,30px);line-height:1.25;letter-spacing:-.01em}
+.o-vs{border-top:1px solid var(--line)}
+.o-stage{position:relative;aspect-ratio:16/10;background:#fff;border:1px solid var(--line);overflow:hidden;margin-top:18px;cursor:zoom-in}
+.o-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .3s}
+.o-stage img.on{opacity:1}
+.o-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:0}
+.o-tabs button{background:none;border:0;border-top:2px solid transparent;padding:12px 12px 0 0;text-align:left;display:flex;flex-direction:column;gap:2px}
+.o-tabs button[aria-selected="true"]{border-top-color:#3E4494}
+.o-tabs b{font-weight:500}
+.o-tabs .mono{font-size:10.5px}
+.o-tabs .won{color:#3E4494}
+.o-why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
+.o-why p{font-size:15px;margin-top:6px;color:var(--ink2)}
+.ladder{margin-top:clamp(48px,7vw,96px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px)}
+.ladder h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.015em;line-height:1.1}
+.ladder .q{margin-top:12px;color:var(--ink2);max-width:36ch}
+.lad-opts{display:flex;gap:0;border:1px solid var(--line);width:max-content;max-width:100%;flex-wrap:wrap}
+.lad-opts button{background:#fff;border:0;border-right:1px solid var(--line);padding:10px 16px;font-family:var(--serif);font-size:18px}
+.lad-opts button:last-child{border-right:0}
+.lad-opts button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.meters{margin-top:22px;display:grid;gap:12px;max-width:560px}
+.meter{display:grid;grid-template-columns:180px minmax(0,1fr);gap:14px;align-items:center}
+.track{height:8px;background:var(--paper2);position:relative}
+.track i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);transition:width .45s cubic-bezier(.3,.7,.3,1)}
+.track i.ev{background:#3E4494}
+.lad-note{margin-top:18px;max-width:58ch;min-height:4.8em;color:var(--ink2)}
+.lad-note b{color:var(--ink);font-weight:500}
+@media (max-width:860px){.o-bet,.ladder{grid-template-columns:minmax(0,1fr)}.o-why{grid-template-columns:minmax(0,1fr)}.meter{grid-template-columns:minmax(0,1fr)}}
+
+/* DIRECTOR */
+.dir{background:#111214;color:#E7E6E1;--dl:#2A2B2F;--dm:#8D8C86}
+.dir .mono{color:var(--dm)}
+.dir .facts{border-top-color:var(--dl)}.dir .facts div+div{border-left-color:var(--dl)}
+.dir .ph h2{letter-spacing:.02em;font-family:var(--mono);font-weight:500;font-size:clamp(44px,7vw,96px)}
+.dir .tag{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.3vw,30px);color:#CFCDC6;margin-top:clamp(40px,6vw,72px);max-width:30ch;line-height:1.25}
+.lab2{display:grid;grid-template-columns:minmax(0,7.4fr) minmax(0,4.6fr);gap:0;border:1px solid var(--dl);margin-top:clamp(32px,4vw,48px)}
+.lab2 .field{position:relative;border-right:1px solid var(--dl);min-width:0}
+.lab2 svg{display:block;width:100%;height:auto;background:#0C0D0F}
+.lab2 .tree{padding:20px 20px 18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.modes{display:flex;border:1px solid var(--dl);width:100%}
+.modes button{flex:1;background:none;border:0;padding:10px 8px;color:var(--dm);font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;text-transform:uppercase}
+.modes button+button{border-left:1px solid var(--dl)}
+.modes button[aria-pressed="true"]{background:#E7E6E1;color:#111214}
+.bt{list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:13px;display:flex;flex-direction:column;gap:2px}
+.bt li{padding:6px 8px;border-left:2px solid transparent;color:#9C9B95;transition:color .2s,border-color .2s,background .2s}
+.bt li.l1{margin-left:16px}.bt li.l2{margin-left:32px}
+.bt li.act{color:#fff;border-left-color:#E0B24A;background:#1B1C1F}
+.bt li.done{color:#C9C8C1}
+.bt li.done::after{content:"  ✓";color:#7DBA8C}
+.bt li.fail{color:#E0866F;border-left-color:#E0866F}
+.dbtn{background:#E7E6E1;color:#111214;border:0;padding:11px 14px;font-weight:600;font-size:14px}
+.dread{font-size:13.5px;color:#BAB9B3;min-height:3.6em;line-height:1.45}
+.lab2 .cap{padding:10px 14px;border-top:1px solid var(--dl);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){.lab2{grid-template-columns:minmax(0,1fr)}.lab2 .field{border-right:0;border-bottom:1px solid var(--dl)}}
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(56px,8vw,104px);border-top:1px solid var(--dl)}
+.stages div{padding:16px 14px 0 0;position:relative}
+.stages div+div{padding-left:14px;border-left:1px solid var(--dl)}
+.stages b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.01em;margin-top:6px}
+.stages p{font-size:14px;color:#A9A8A2;margin-top:6px;max-width:24ch}
+.stages .built{position:absolute;left:0;right:0;top:-2px;height:3px;background:#E0B24A}
+.stages div:first-child .built{right:0}
+.stages div+div .built{left:0}
+@media (max-width:860px){.stages{grid-template-columns:minmax(0,1fr)}.stages div+div{padding-left:0;border-left:0;border-top:1px solid var(--dl);margin-top:14px}}
+.ledger{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);margin-top:clamp(56px,8vw,104px)}
+.ledger h3{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.05em;text-transform:uppercase;padding-bottom:10px;border-bottom:1px solid var(--dl)}
+.ledger ul{list-style:none;margin:0;padding:0}
+.ledger li{padding:11px 0;border-bottom:1px solid var(--dl);font-size:15px;color:#D4D3CD;display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px}
+.ledger li::before{content:"●";font-size:9px;padding-top:5px;color:#7DBA8C}
+.ledger .next li{color:#9C9B95}
+.ledger .next li::before{content:"○";color:#8D8C86}
+.ledger .num{font-family:var(--mono);color:#fff}
+@media (max-width:860px){.ledger{grid-template-columns:minmax(0,1fr)}}
+.insight{margin-top:clamp(56px,8vw,104px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px);padding-top:20px;border-top:1px solid var(--dl)}
+.insight p.big{font-family:var(--serif);font-size:clamp(22px,2.3vw,30px);line-height:1.3;letter-spacing:-.01em;max-width:34ch}
+@media (max-width:860px){.insight{grid-template-columns:minmax(0,1fr)}}
+
+/* PICK (ported) */
+.f-pick{position:relative;background:#E3E1DB;color:#111418;overflow-x:clip;padding-block:clamp(72px,10vw,140px) clamp(64px,8vw,104px)}
+.f-pick::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(-45deg,#111418 0 14px,#D9F24E 14px 28px)}
+.f-pick .mono{color:#5B5F66}
+.f-pick h3{margin:0;font-family:var(--sans);font-weight:600;font-size:15px}
+.pk2{display:grid;grid-template-columns:minmax(0,1fr) 360px minmax(0,1fr);gap:clamp(18px,2.4vw,32px);margin-top:clamp(36px,5vw,56px);align-items:start}
+.pk-panelh{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #C9C6BE}
+.pk-aisle,.pk-mind{min-width:0}
+.sc-shelf{background:#D3D0C8;border-radius:8px;padding:12px;margin-bottom:10px;box-shadow:inset 0 -6px 0 #BDB9AF}
+.sc-cap{display:block;margin-bottom:8px}
+.sc-row{display:flex;gap:8px;flex-wrap:wrap}
+.sc-label{flex:1 1 120px;display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 10px;border:none;border-radius:5px;background:#fff;color:#111418;font-family:var(--mono);font-size:13px;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.sc-label .bc{width:30px;height:22px;flex-shrink:0;background:repeating-linear-gradient(90deg,#111418 0 2px,transparent 2px 3px,#111418 3px 4px,transparent 4px 6px,#111418 6px 9px,transparent 9px 10px)}
+.sc-bin{flex:1 1 140px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:10px;border:none;border-radius:6px;background:#F4F3EF;color:#111418;text-align:left;min-height:96px;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.sc-bin .mugs{display:flex;flex-wrap:wrap;min-height:26px}
+.sc-bin .mugs em{font-style:normal;font-size:12px;color:#8A8E95}
+.sc-bin.empty{opacity:.6}
+.sc-meta{display:flex;flex-direction:column;gap:1px}
+.sc-meta b{font-size:13.5px;font-weight:600}
+.sc-cart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sc-tote{min-height:52px;border:none;border-radius:5px;background:var(--tc);color:#111418;font-family:var(--mono);font-weight:500;font-size:15px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18)}
+.sc-label,.sc-bin,.sc-tote{position:relative;cursor:crosshair}
+.sc-label:hover,.sc-bin:not(.empty):hover,.sc-tote:hover{outline:2px solid #111418;outline-offset:2px}
+.sc-label[aria-pressed="true"],.sc-bin[aria-pressed="true"],.sc-tote[aria-pressed="true"]{box-shadow:0 0 0 3px #E5483F}
+.sc-res{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 12px/1 var(--sans);color:#fff;box-shadow:0 0 0 2px #fff;z-index:1}
+.sc-res.ok{background:#15803D}.sc-res.err{background:#C4170F}.sc-res.warn{background:#A35F00}
+.pk-devcol{display:flex;flex-direction:column;gap:12px;position:sticky;top:80px}
+.pk-dev{position:relative;background:#1B1E22;border-radius:24px;padding:16px 12px 22px;box-shadow:0 40px 70px -40px rgba(17,20,24,.6),inset 0 0 0 2px #2C3036;outline:none}
+.pk-dev:focus-visible{box-shadow:0 0 0 3px #D9F24E}
+.pk-dev::before{content:"";display:block;width:56px;height:5px;border-radius:3px;background:#2F343A;margin:0 auto 12px}
+.pk-screen{min-height:470px;border-radius:12px;background:#0E1114;color:#F4F6F7;padding:12px 14px 16px;display:flex;flex-direction:column;font-family:var(--sans);transition:background-color .12s}
+.pk-screen.err{background:#B3150F}.pk-screen.warn{background:#5A3F06}.pk-screen.good{background:#0F2A1E}.pk-screen.pause{background:#1C2128}
+.ps-bar{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:600;color:#C7CDD3;text-transform:uppercase;letter-spacing:.03em}
+.ps-net{padding:2px 7px;border-radius:4px;background:#25303A;color:#D7DDE2;text-transform:none;letter-spacing:0}
+.ps-net.on{background:#173A2A;color:#7EE0AE}.ps-net.off{background:#3A3F46;color:#fff}.ps-net.busy{background:#2A3550;color:#BFD0FF}.ps-net.fail{background:#FFE2DE;color:#8E1A12}
+.ps-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:10px}
+.ps-steps span{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#6E7882;padding-top:6px;border-top:4px solid #2B333B}
+.ps-steps span.done{color:#9DA7B1;border-color:#5E6A75}.ps-steps span.cur{color:#D9F24E;border-color:#D9F24E}
+.err .ps-steps span,.warn .ps-steps span{border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.75)}
+.ps-main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:18px 0 12px}
+.ps-k{font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#D9F24E}
+.err .ps-k,.warn .ps-k{color:#fff}
+.ps-loc{font-family:var(--mono);font-size:38px;line-height:1.05}
+.ps-big{font-size:30px;font-weight:600;line-height:1.1}
+.ps-mid{font-size:22px;font-weight:500;line-height:1.25}
+.ps-sub{font-size:16px;color:#C9D0D6;line-height:1.35}
+.err .ps-sub,.warn .ps-sub{color:#FFE7E3}
+.ps-sub b{color:#fff;font-size:19px}
+.ps-prod{display:flex;align-items:center;gap:12px}
+.ps-prod>div{display:flex;flex-direction:column;gap:4px}
+.ps-count{font-size:76px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;margin-top:6px}
+.ps-count small{font-size:30px;color:#8D98A3}
+.err .ps-count{font-size:28px;color:#FFD3CC}
+.ps-want{display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.28);border-radius:10px;padding:10px 12px;font-size:16px;line-height:1.3}
+.ps-tote{width:118px;height:96px;border-radius:12px;background:var(--tc);color:#111418;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:500;font-size:44px;box-shadow:inset 0 -8px 0 rgba(0,0,0,.2)}
+.ps-hint{margin-top:auto;padding:14px;border-radius:10px;background:#D9F24E;color:#111418;font-weight:600;font-size:17px;text-align:center}
+.ps-act{margin-top:auto;min-height:60px;border:none;border-radius:10px;background:#D9F24E;color:#111418;font-weight:600;font-size:17px}
+.ps-act.ghost{background:transparent;color:#F4F6F7;box-shadow:inset 0 0 0 2px #4A5560}
+.warn .ps-act.ghost{box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.ps-two{margin-top:auto;display:grid;gap:8px}.ps-two .ps-act{margin-top:0}
+.ps-rec{font-size:14px;color:#9FE6C2}
+.ps-beam{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:12.5px;color:#AEB7C0;min-height:18px}
+.ps-beam i{width:8px;height:8px;border-radius:50%;background:#FF3B30;flex-shrink:0}
+.ps-beam b{color:#fff;font-family:var(--mono);font-weight:500}
+.pk-screen.typical{background:#E9EEF2;color:#14181C;font-family:Tahoma,Verdana,sans-serif;padding:8px}
+.ty-h{background:#1E5AA8;color:#fff;font-size:12px;font-weight:700;padding:5px 7px}
+.ty{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+.ty td{border:1px solid #B8C3CC;padding:4px 6px}
+.ty td:first-child{background:#D6DEE5;width:38%;font-weight:700}
+.ty-f{margin-top:auto;font-size:11px;background:#C9D3DB;padding:6px;text-align:center}
+.pk-laser{position:absolute;left:10%;right:10%;top:36px;height:2px;background:#FF3B30;opacity:0;pointer-events:none}
+.pk-dev.pk-scan .pk-laser{animation:pkl .22s ease-out}
+@keyframes pkl{0%{top:30px;opacity:1}100%{top:92%;opacity:0}}
+.pk-dev.pk-buzz{animation:pkb .62s}
+@keyframes pkb{0%,100%{transform:none}10%,50%{transform:translateX(-5px)}30%,70%{transform:translateX(5px)}90%{transform:translateX(-2px)}}
+.pk-trig{display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;border:none;border-radius:14px;background:#111418;color:#F4F6F7;font-weight:600;font-size:16px}
+.pk-trig kbd{font-family:var(--mono);font-size:11px;padding:3px 7px;border-radius:5px;background:#D9F24E;color:#111418}
+.pk-trighint{margin:0;text-align:center;font-size:13px;line-height:1.4;color:#4A4E55;min-height:2.8em}
+.pk-trighint.on{color:#111418;font-weight:600}
+.pk-log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;min-height:280px}
+.pk-log li{background:#EEECE7;border-radius:8px;padding:10px 12px;opacity:.6}
+.pk-log li.new{opacity:1;background:#fff}
+.pk-log li.pk-empty{opacity:1;background:transparent;border:1px dashed #B8B4AA;font-size:14px;color:#4A4E55}
+.pk-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:13px;line-height:1.3}
+.pk-trio span{min-width:0;overflow-wrap:anywhere}
+.pk-trio em{display:block;font-style:normal;margin-bottom:3px;font-family:var(--mono);font-size:9.5px;text-transform:uppercase;color:#5B5F66}
+.pk-log li p{margin:8px 0 0;padding-top:8px;border-top:1px solid #E3E1DB;font-size:14px;line-height:1.45;color:#2A2E34}
+.k-wrong-product.new,.k-wrong-place.new,.k-failed.new{box-shadow:inset 3px 0 0 #E5483F}
+.k-unexpected.new,.k-exception.new{box-shadow:inset 3px 0 0 #F2B33D}
+.k-count.new,.k-ok-location.new,.k-complete.new,.k-confirmed.new{box-shadow:inset 3px 0 0 #34D399}
+.pk-sim{margin-top:18px;padding-top:14px;border-top:1px solid #C9C6BE;display:flex;flex-direction:column;gap:10px}
+.pk-simrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mini{font-size:12.5px;font-weight:500;border-radius:6px;padding:6px 10px;border:1px solid #C9C6BE;background:#fff;color:#111418}
+.mini[aria-pressed="true"]{background:#111418;color:#F4F6F7;border-color:#111418}
+.pk-honest{margin:4px 0 0;font-size:13px;line-height:1.45;color:#4A4E55}
+.pk-lang{margin-top:clamp(36px,5vw,56px)}
+.pk-lh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.pk-lsub{margin:6px 0 0;max-width:62ch;font-size:14px;color:#4A4E55}
+.pk-cues{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#C9C6BE;border:1px solid #C9C6BE}
+.pk-cues button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 16px;border:none;background:#E3E1DB;color:#111418;text-align:left}
+.pk-cues button:hover{background:#EDEBE6}
+.pk-cues button.hit{animation:cuehit .5s ease}
+@keyframes cuehit{0%{background:#111418;color:#F4F6F7}100%{background:#E3E1DB}}
+.pk-cues i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.pk-cues b{font-size:15px;font-weight:600}
+.pk-cues span{font-size:13px;color:#4A4E55;line-height:1.4}
+.pk-more{display:none;margin-top:8px}
+@media (max-width:1180px){.pk2{grid-template-columns:360px minmax(0,1fr)}.pk-devcol{grid-column:1;grid-row:1 / span 2}.pk-aisle,.pk-mind{grid-column:2}}
+@media (max-width:860px){.pk2{grid-template-columns:minmax(0,1fr)}.pk-devcol,.pk-aisle,.pk-mind{grid-column:1;grid-row:auto}.pk-devcol{position:static;max-width:400px;width:100%;margin:0 auto}.pk-cues{grid-template-columns:repeat(2,minmax(0,1fr))}.pk-screen{min-height:380px}}
+
+/* Investor Portal */
+.inv-d{margin-top:clamp(40px,6vw,72px);border-block:1px solid var(--line);padding-block:clamp(24px,4vw,40px)}
+.inv-d svg{display:block;width:100%;height:auto}
+.inv-d text{font-family:var(--sans);fill:var(--ink)}
+.inv-d .sm{font-family:var(--mono);font-size:11px;fill:var(--muted);letter-spacing:.04em}
+
+/* music.worlds */
+.mw{background:#0C0D0F;color:#E9E9EC;padding-block:clamp(72px,10vw,140px)}
+.mw .mono{color:#8A8C95}
+.mw .ph h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.035em;font-size:clamp(44px,5.2vw,78px)}
+.mw h2 i{font-style:normal;color:#C8F55A}
+.mw .lead{color:#C9CAD0}
+.mw .links{display:flex;gap:22px;margin-top:22px}
+.mw .lnk:hover{color:#C8F55A}
+.mw-plate{margin:clamp(48px,7vw,96px) auto 0;max-width:1480px;padding-inline:var(--pad)}
+.mw-plate img{width:100%;height:auto;border:1px solid #23252B}
+
+/* approach */
+.appr{padding-block:clamp(72px,10vw,140px)}
+.appr ol{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;border-top:1px solid var(--ink)}
+.appr li{display:grid;grid-template-columns:44px minmax(0,6fr) minmax(0,4fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.appr li b{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.015em;line-height:1.15}
+.appr li span{color:var(--ink2);font-size:15px}
+.appr li span a{text-decoration:none;border-bottom:1px solid var(--line)}
+@media (max-width:760px){.appr li{grid-template-columns:30px minmax(0,1fr)}.appr li span{grid-column:2}}
+
+/* about */
+.about{border-top:1px solid var(--line);padding-block:clamp(72px,10vw,120px)}
+.ab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px)}
+.ab p.big{font-family:var(--serif);font-size:clamp(22px,2.3vw,30px);line-height:1.3;letter-spacing:-.01em}
+.ab p.sm{margin-top:18px;color:var(--ink2);max-width:46ch}
+.cv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cv li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cv li span:last-child{color:var(--ink2)}
+.cv li b{font-weight:500;color:var(--ink)}
+@media (max-width:860px){.ab{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--ink);color:var(--paper);padding-block:clamp(56px,8vw,96px)}
+footer h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,5vw,64px);letter-spacing:-.025em;line-height:1.05}
+footer .ct{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:28px;align-items:center}
+footer .ct a{font-size:17px}
+footer .mono{color:#9A988F}
+.copy{background:none;border:1px solid #4A4A4E;color:var(--paper);font-size:12px;padding:4px 10px;border-radius:4px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(242,240,235,.96);display:flex;flex-direction:column}
+.lb[hidden]{display:none}
+.lb .bar2{display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad)}
+.lb .sc{flex:1;overflow:auto;padding:0 var(--pad) 24px}
+.lb img{margin:0 auto;max-width:min(1600px,100%);border:1px solid var(--line)}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="nm" href="#top">Saad Memon</a>
+    <nav aria-label="Main"><a href="#work">Work</a><a href="#approach">Approach</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- OPENING: one sentence, then straight to the work -->
+  <section class="wrap open" aria-label="Introduction">
+    <h1 class="thesis">I design how software meets people at work: what it shows them, <em>when</em>, and how it sounds.</h1>
+    <div class="meta">
+      <span>Product designer</span><span>Washington DC–Baltimore</span><span>Seven years across operations, project management and design</span><span>Background in game audio</span>
+    </div>
+
+    <nav class="idx" id="work" aria-label="Projects">
+      <a href="#qaiti"><span class="n">01</span><span class="t">QAITI</span><span class="d">An education platform for seven kinds of user</span><span class="c">Client work · XLOOP</span><span class="s st-dev"><i class="dot"></i>In development</span></a>
+      <a href="#orbit"><span class="n">02</span><span class="t">ORBIT</span><span class="d">The same problem, a bolder bet</span><span class="c">Exploration</span><span class="s st-proto"><i class="dot"></i>Prototype</span></a>
+      <a href="#director"><span class="n">03</span><span class="t">DIRECTOR</span><span class="d">Scenario orchestration inside Counter-Strike 2</span><span class="c">Research &amp; development</span><span class="s st-wip"><i class="dot"></i>In progress</span></a>
+      <a href="#pick"><span class="n">04</span><span class="t">PICK</span><span class="d">A handheld for warehouse pickers</span><span class="c">Product</span><span class="s st-live"><i class="dot"></i>Playable here</span></a>
+      <a href="#investor"><span class="n">05</span><span class="t">Investor Portal</span><span class="d">Matching investors with people raising money</span><span class="c">Founders Club International</span><span class="s st-off"><i class="dot"></i>Not live yet</span></a>
+      <a href="#music"><span class="n">06</span><span class="t">music.worlds</span><span class="d">A music library sorted by feeling</span><span class="c">Personal</span><span class="s st-live"><i class="dot"></i>Live</span></a>
+    </nav>
+  </section>
+
+  <!-- 01 QAITI: real client work. Treatment: a contact sheet of roles -->
+  <section class="proj" id="qaiti" aria-labelledby="q-t">
+    <div class="wrap">
+      <div class="ph">
+        <div>
+          <div class="lab"><span class="mono">01</span><span class="mono">Client work · XLOOP</span><span class="mono st-dev"><i class="dot"></i>In development</span></div>
+          <h2 id="q-t">QAITI</h2>
+        </div>
+        <p class="lead">One education platform for seven kinds of user, from ministry officials to parents. I designed and prototyped it and pitched it to the client. It’s now being built from that prototype.</p>
+      </div>
+      <dl class="facts">
+        <div><dt class="mono">Role</dt><dd>Product design, clickable prototype, pitch</dd></div>
+        <div><dt class="mono">Users</dt><dd>7 roles, one shared record</dd></div>
+        <div><dt class="mono">Languages</dt><dd>English and Arabic, right-to-left</dd></div>
+        <div><dt class="mono">Status</dt><dd>In development at XLOOP</dd></div>
+      </dl>
+
+      <div class="q-sheet">
+        <div class="q-frame" id="qframe">
+          <img class="on" src="img/qaiti-teacher.jpg" alt="QAITI teacher overview: sessions to complete, the week's timetable, notifications and parent messages" width="1536" height="685">
+          <img src="img/qaiti-coordinator.jpg" alt="QAITI school coordinator overview: students, consent records awaiting approval, credentials and timetable slots" width="1536" height="685" loading="lazy">
+          <img src="img/qaiti-student.jpg" alt="QAITI student overview: active courses, assignments due, course progress and next session" width="1536" height="685" loading="lazy">
+          <img src="img/qaiti-ministry.jpg" alt="QAITI ministry overview: active schools, enrolment, certification, completion rate and at-risk cohorts" width="1536" height="685" loading="lazy">
+          <img src="img/qaiti-arabic.jpg" alt="QAITI school coordinator overview in Arabic, mirrored right to left" width="1536" height="685" loading="lazy">
+        </div>
+        <div class="q-tabs" role="tablist" aria-label="QAITI roles">
+          <button role="tab" aria-selected="true" data-q="0"><b>Teacher</b><span>Sessions to record, the week, parent messages</span></button>
+          <button role="tab" aria-selected="false" data-q="1"><b>Coordinator</b><span>Consent and timetables waiting on approval</span></button>
+          <button role="tab" aria-selected="false" data-q="2"><b>Student</b><span>Progress, what’s due, the next session</span></button>
+          <button role="tab" aria-selected="false" data-q="3"><b>Ministry</b><span>A national view: completion and cohorts at risk</span></button>
+          <button role="tab" aria-selected="false" data-q="4"><b>العربية</b><span>Everything mirrors right to left</span></button>
+        </div>
+        <div class="q-foot">
+          <p class="note">Same record, different questions. Each role sees what it has to act on first. Prototype screens with dummy data; client branding obscured.</p>
+          <a class="lnk" href="https://claude.ai/artifact/5zYkVwSeUqGjydvNoMe7zX" target="_blank" rel="noopener">Open the clickable prototype ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 ORBIT: exploration. Treatment: the argument, shown as rejected versions -->
+  <section class="proj orbit" id="orbit" aria-labelledby="o-t">
+    <div class="wrap">
+      <div class="ph">
+        <div>
+          <div class="lab"><span class="mono">02</span><span class="mono">Exploration · teachers</span><span class="mono st-proto"><i class="dot"></i>Prototype, 3 versions</span></div>
+          <h2 id="o-t" style="letter-spacing:.08em">ORBIT</h2>
+        </div>
+        <p class="lead">QAITI organises school work by role. ORBIT asks what happens if the teacher’s day itself becomes the interface.</p>
+      </div>
+
+      <div class="o-bet">
+        <div>
+          <p class="q">School software is arranged around where data lives. A teacher’s day is arranged around time.</p>
+          <p class="note" style="margin-top:16px">I built three answers as working prototypes and argued each one against a real school day. Two didn’t survive.</p>
+        </div>
+        <div class="o-vs">
+          <div class="o-tabs" role="tablist" aria-label="ORBIT versions">
+            <button role="tab" aria-selected="false" data-v="0"><span class="mono">v1 · Rejected</span><b>Cards</b></button>
+            <button role="tab" aria-selected="false" data-v="1"><span class="mono">v2 · Rejected</span><b>Dashboard</b></button>
+            <button role="tab" aria-selected="true" data-v="2"><span class="mono won">v3 · Chosen</span><b>Timeline</b></button>
+          </div>
+          <div class="o-stage" id="ostage" title="Open larger">
+            <img src="img/orbit-v1.jpg" alt="ORBIT version 1: large situation cards with labels and evidence drawers" loading="lazy">
+            <img src="img/orbit-v2.jpg" alt="ORBIT version 2: a dashboard with next class, a needs-attention list, to-dos and shortcut tiles" loading="lazy">
+            <img class="on" src="img/orbit-v3.jpg" alt="ORBIT version 3: the day as a timeline, each student attached to the class where the teacher will see them" loading="lazy">
+          </div>
+          <div class="o-why">
+            <div><span class="mono">The bet</span><p id="ob"></p></div>
+            <div><span class="mono">What worked</span><p id="og"></p></div>
+            <div><span class="mono" id="oll">What it cost</span><p id="ol"></p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ladder">
+        <div>
+          <h3>One label, three drafts.</h3>
+          <p class="q">ORBIT can see that Amir missed two labs, both on Tuesdays. It can’t see his life. Every label makes a claim, and the claim has to stay inside the evidence.</p>
+        </div>
+        <div>
+          <div class="lad-opts" role="group" aria-label="Label for Amir">
+            <button data-l="0" aria-pressed="false">Falling behind</button>
+            <button data-l="1" aria-pressed="false">Attendance pattern</button>
+            <button data-l="2" aria-pressed="true">Worth checking</button>
+          </div>
+          <div class="meters">
+            <div class="meter"><span class="mono">What the label claims</span><div class="track"><i id="lc"></i></div></div>
+            <div class="meter"><span class="mono">What the data supports</span><div class="track"><i class="ev" id="le" style="width:34%"></i></div></div>
+          </div>
+          <p class="lad-note" id="ln"></p>
+          <a class="lnk" href="https://claude.ai/artifact/9hxjTENLz4wMtXBCby5G7D" target="_blank" rel="noopener">Open the ORBIT prototype ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 DIRECTOR: R&D. Treatment: a lab bench. Mechanism first, then status, honestly split -->
+  <section class="proj dir" id="director" aria-labelledby="d-t">
+    <div class="wrap">
+      <div class="ph">
+        <div>
+          <div class="lab"><span class="mono">03</span><span class="mono">Research &amp; development · started 2026</span><span class="mono" style="color:#E0B24A"><i class="dot"></i>In progress</span></div>
+          <h2 id="d-t">DIRECTOR</h2>
+        </div>
+        <p class="lead">Tell Counter-Strike 2 what you want to practise, and Director sets the scene. Not smarter bots: better direction for the ones the game already has.</p>
+      </div>
+      <dl class="facts">
+        <div><dt class="mono">Engine</dt><dd>Counter-Strike 2, Source 2</dd></div>
+        <div><dt class="mono">Built with</dt><dd>C#, CounterStrikeSharp, Metamod, BotController</dd></div>
+        <div><dt class="mono">Map data</dt><dd>2,738 navigation areas from Inferno</dd></div>
+        <div><dt class="mono">Stage</dt><dd>Engine foundations working; AI layer not built yet</dd></div>
+      </dl>
+
+      <p class="tag">The bots are actors. Director is the director.</p>
+
+      <!-- the mechanism -->
+      <div class="lab2">
+        <div class="field">
+          <svg id="dsv" viewBox="0 0 640 420" role="img" aria-label="Illustration: a bot moving across a navigation graph to three authored destinations, then switching to native combat"></svg>
+          <div class="cap"><span class="mono">Illustration of the mechanism · not recorded gameplay</span><span class="mono" id="dstat">Ready</span></div>
+        </div>
+        <div class="tree">
+          <div class="modes" role="group" aria-label="Control approach">
+            <button data-m="low" aria-pressed="false">Push movement</button>
+            <button data-m="bt" aria-pressed="true">Native tree</button>
+          </div>
+          <ol class="bt" id="bt"></ol>
+          <button class="dbtn" id="drun">Run scenario</button>
+          <p class="dread" id="dread"></p>
+        </div>
+      </div>
+
+      <div class="insight">
+        <span class="mono">The turning point</span>
+        <div>
+          <p class="big">Steering a bot by rewriting its movement every tick meant fighting the engine. Giving it high-level instructions through Valve’s own behaviour trees let the engine do what it’s already good at.</p>
+          <p class="note" style="margin-top:16px;color:#A9A8A2">I read through a corpus of 55 of Valve’s behaviour-tree files, tried direct movement-state changes and input injection, found where they broke, then moved up a level. The illustration above shows the difference.</p>
+        </div>
+      </div>
+
+      <!-- the intended system -->
+      <div class="stages" aria-label="Intended experience">
+        <div><span class="mono">Envisioned</span><b>Describe</b><p>Say what you want to practise, in plain language.</p></div>
+        <div><span class="mono">Envisioned</span><b>Generate</b><p>An AI compiler turns it into a structured scenario.</p></div>
+        <div><span class="built"></span><span class="mono" style="color:#E0B24A">Foundations working</span><b>Play</b><p>The engine runs it, the same way every time.</p></div>
+        <div><span class="mono">Envisioned</span><b>Analyse</b><p>Each repetition produces performance data.</p></div>
+        <div><span class="mono">Envisioned</span><b>Adapt</b><p>The next scenario adjusts to how you played.</p></div>
+      </div>
+
+      <div class="ledger">
+        <div>
+          <h3>Working now</h3>
+          <ul>
+            <li><span>A dedicated CS2 server and a custom C# plugin (CounterStrikeSharp, Metamod, BotController)</span></li>
+            <li><span><span class="num">2,738</span> navigation areas extracted from Inferno for spatial reasoning and route authoring</span></li>
+            <li><span>Deterministic bot spawning, respawning and positioning</span></li>
+            <li><span>Custom actions running inside the engine’s native behaviour trees</span></li>
+            <li><span>Bots navigating natively to authored destinations, in sequence</span></li>
+            <li><span>Handing over from authored movement to the engine’s own combat</span></li>
+          </ul>
+        </div>
+        <div class="next">
+          <h3>Not built yet</h3>
+          <ul>
+            <li><span>Generating scenarios from natural language</span></li>
+            <li><span>Rebuilding rounds from professional matches</span></li>
+            <li><span>Coordinated scenarios with several bots</span></li>
+            <li><span>Procedural variation, performance analysis, adaptive difficulty</span></li>
+            <li><span>A semantic language for authoring scenarios</span></li>
+            <li><span>An in-game training hub</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 PICK: the work is the presentation -->
+  <section class="f-pick" id="pick" aria-labelledby="pk-t">
+    <div class="wrap">
+      <div class="ph">
+        <div>
+          <div class="lab"><span class="mono">04</span><span class="mono">Product · warehouse operations</span></div>
+          <h2 id="pk-t" style="font-family:var(--sans);font-weight:600;letter-spacing:-.02em">PICK</h2>
+        </div>
+        <p class="lead">A handheld for pickers working in gloves, noise and time pressure. One instruction at a time, and no mistake that can quietly go through. Try it: aim at the aisle, pull the trigger, get it wrong on purpose.</p>
+      </div>
+
+      <div class="pk2">
+        <section class="pk-aisle" aria-labelledby="pk-aisle-t">
+          <div class="pk-panelh"><h3 id="pk-aisle-t">In front of you</h3><span class="mono">Click to aim</span></div>
+          <div id="pk-scene"></div>
+        </section>
+        <div class="pk-devcol">
+          <div class="pk-dev" id="pk-dev" tabindex="0" role="group" aria-roledescription="handheld scanner" aria-label="PICK handheld. Press Space to pull the trigger.">
+            <div class="pk-screen" id="pk-screen"></div>
+            <span class="pk-laser" aria-hidden="true"></span>
+          </div>
+          <button type="button" class="pk-trig" id="pk-trig"><span>Pull trigger</span><kbd>Space</kbd></button>
+          <p class="pk-trighint" id="pk-hint" aria-live="polite">Click something in the aisle to aim. Pull the trigger, or click it again, to scan.</p>
+          <span class="sr" aria-live="assertive" id="pk-live"></span>
+        </div>
+        <section class="pk-mind" aria-labelledby="pk-mind-t">
+          <div class="pk-panelh"><h3 id="pk-mind-t">Why it did that</h3><span class="mono">Input · check · response</span></div>
+          <ol class="pk-log" id="pk-log"></ol>
+          <button type="button" class="mini pk-more" id="pk-more" aria-expanded="false">Show earlier events</button>
+          <div class="pk-sim">
+            <span class="mono">Simulate the floor</span>
+            <div class="pk-simrow">
+              <button type="button" class="mini" data-net="on" aria-pressed="true">Wi-Fi on</button><button type="button" class="mini" data-net="off" aria-pressed="false">Wi-Fi off</button>
+              <button type="button" class="mini" id="pk-fail" aria-pressed="false">Next send fails</button>
+            </div>
+            <div class="pk-simrow">
+              <button type="button" class="mini" id="pk-int">Interrupt the picker</button>
+              <button type="button" class="mini" id="pk-cmp" aria-pressed="false">Show a typical screen</button>
+              <button type="button" class="mini" id="pk-reset">Restart</button>
+              <button type="button" class="mini" id="pk-snd" aria-pressed="false">Sound off</button>
+            </div>
+            <p class="pk-honest">This demo runs in your browser. Scanner, server and network are simulated.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="pk-lang" aria-label="PICK feedback language">
+        <div class="pk-lh"><div><h3>The feedback language</h3><p class="pk-lsub">Every state has a colour, a sound and a vibration, so no single sense is required. This is where the game-audio background earns its keep.</p></div><span class="mono">Tap one to hear it</span></div>
+        <div class="pk-cues">
+          <button type="button" data-cue="ok"><i style="--c:#34D399"></i><b>Right scan</b><span>A short high tick. Confirms without asking for a look.</span></button>
+          <button type="button" data-cue="count"><i style="--c:#34D399"></i><b>Counting units</b><span>The tick rises a step per unit, so the count can be followed by ear.</span></button>
+          <button type="button" data-cue="wrong-product"><i style="--c:#E5483F"></i><b>Wrong product</b><span>Three low pulses and a red screen. Unmistakable next to any success sound.</span></button>
+          <button type="button" data-cue="wrong-place"><i style="--c:#E5483F"></i><b>Wrong shelf or tote</b><span>One long low tone. Different from wrong product, because the fix is different.</span></button>
+          <button type="button" data-cue="unexpected"><i style="--c:#F2B33D"></i><b>Out of order</b><span>Two soft mid tones, amber. Not an error, so it doesn’t sound like one.</span></button>
+          <button type="button" data-cue="complete"><i style="--c:#D9F24E"></i><b>Pick done</b><span>Three rising notes. The only rising sound, so it can’t be mistaken for a problem.</span></button>
+          <button type="button" data-cue="exception"><i style="--c:#F2B33D"></i><b>Needs a decision</b><span>Alternating tones, then the device waits for a deliberate answer.</span></button>
+          <button type="button" data-cue="offline"><i style="--c:#9AA3AE"></i><b>Wi-Fi lost</b><span>One soft falling tone. Informs without stopping work.</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Investor Portal: no screens, so the structure is the picture -->
+  <section class="proj" id="investor" aria-labelledby="i-t">
+    <div class="wrap">
+      <div class="ph">
+        <div>
+          <div class="lab"><span class="mono">05</span><span class="mono">Founders Club International</span><span class="mono st-off"><i class="dot"></i>Not live yet</span></div>
+          <h2 id="i-t">Investor Portal</h2>
+        </div>
+        <p class="lead">A two-sided application that matches investors with people raising money. I designed all of it, from onboarding to signing the deal.</p>
+      </div>
+      <div class="inv-d">
+        <svg viewBox="0 0 1100 260" role="img" aria-label="Diagram: investors and investees each onboard on their own side, meet at matching, and continue together to a signed deal">
+          <g fill="none" stroke="#17171A" stroke-width="1.2">
+            <path d="M40 60 H330 C420 60 420 130 510 130"/>
+            <path d="M40 200 H330 C420 200 420 130 510 130"/>
+            <path d="M510 130 H1040"/>
+          </g>
+          <g fill="#F2F0EB" stroke="#17171A" stroke-width="1.2">
+            <circle cx="40" cy="60" r="6"/><circle cx="40" cy="200" r="6"/>
+            <circle cx="200" cy="60" r="6"/><circle cx="200" cy="200" r="6"/>
+            <circle cx="510" cy="130" r="9" fill="#17171A"/>
+            <circle cx="780" cy="130" r="6"/>
+          </g>
+          <rect x="1034" y="124" width="12" height="12" fill="#B8402A"/>
+          <text x="40" y="38" class="sm">INVESTOR</text><text x="40" y="236" class="sm">INVESTEE</text>
+          <text x="200" y="38" font-size="17">Onboard</text><text x="200" y="236" font-size="17">Onboard</text>
+          <text x="200" y="88" class="sm">OWN PROFILE</text><text x="200" y="182" class="sm">OWN PROFILE</text>
+          <text x="510" y="104" font-size="17" text-anchor="middle">Match</text>
+          <text x="780" y="112" font-size="17" text-anchor="middle">Work toward a deal</text>
+          <text x="1040" y="104" font-size="17" text-anchor="end">Sign</text>
+          <text x="1040" y="160" class="sm" text-anchor="end">IN ONE APPLICATION</text>
+        </svg>
+      </div>
+      <p class="note" style="margin-top:16px">Not launched, so there are no public screens. I’m happy to walk through the flows on a call.</p>
+    </div>
+  </section>
+
+  <!-- 06 music.worlds: small, personal, kept in its own palette -->
+  <section class="mw" id="music" aria-labelledby="m-t">
+    <div class="wrap">
+      <div class="ph">
+        <div>
+          <div class="lab"><span class="mono">06</span><span class="mono">Personal · live</span></div>
+          <h2 id="m-t">music<i>.</i>worlds</h2>
+        </div>
+        <div>
+          <p class="lead">A personal atlas that sorts music by feeling instead of genre. 117 tracks across 15 worlds, each world drawn as its own moving specimen.</p>
+          <div class="links"><a class="lnk" href="https://daasnomem.github.io/music-worlds/" target="_blank" rel="noopener">Open the atlas ↗</a><a class="lnk" href="https://github.com/daasnomem/music-worlds" target="_blank" rel="noopener">Source</a></div>
+        </div>
+      </div>
+    </div>
+    <figure class="mw-plate"><img src="img/mw-atlas.jpg" alt="The music.worlds atlas: a dark map of worlds, each drawn as its own moving specimen" width="1600" height="1000" loading="lazy"></figure>
+  </section>
+
+  <!-- APPROACH: three ideas, each traced to real work -->
+  <section class="wrap appr" id="approach" aria-labelledby="a-t">
+    <span class="mono" id="a-t">Approach</span>
+    <ol>
+      <li><span class="mono">01</span><b>Show it when someone can act on it.</b><span>Timing is part of the design. <a href="#orbit">ORBIT</a> holds signals until the teacher has a gap; <a href="#qaiti">QAITI</a> leads each role with what it has to do next.</span></li>
+      <li><span class="mono">02</span><b>Every state gets a colour, a sound and a feel.</b><span>People at work aren’t staring at the screen. <a href="#pick">PICK</a> is designed to be understood with gloves on and eyes elsewhere.</span></li>
+      <li><span class="mono">03</span><b>Work with the system, not around it.</b><span><a href="#director">DIRECTOR</a> got further once it stopped overriding the engine and started instructing it.</span></li>
+    </ol>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about" aria-labelledby="ab-t">
+    <div class="wrap ab">
+      <div>
+        <span class="mono" id="ab-t">About</span>
+        <p class="big" style="margin-top:14px">Before product design I ran operations: as Chief of Staff to a CEO, and as a technical project manager on 15 web and app builds. So I design for what happens after launch.</p>
+        <p class="sm">I also come from game audio: Lead Sound Designer on <i>Frontier Paladin</i>, working in FMOD, Wwise and Unreal Engine. It’s why the things I design tend to sound right as well as look right.</p>
+      </div>
+      <ul class="cv">
+        <li><span class="mono">2026 – now</span><span><b>Product Designer (contract)</b> · XLOOP</span></li>
+        <li><span class="mono">2022 – now</span><span><b>Chief of Staff, Systems &amp; Operations</b> · Founders Club International</span></li>
+        <li><span class="mono">2022 – now</span><span><b>Creative Lead</b> · Upside Down Audio</span></li>
+        <li><span class="mono">2019 – 2021</span><span><b>UX Designer &amp; Technical Project Manager</b> · CloudiTwins</span></li>
+        <li><span class="mono">2017 – 2019</span><span><b>Marketplace Systems Designer</b> · FindTheVenue</span></li>
+        <li><span class="mono">2017 – 2019</span><span><b>Experience Designer, Events</b> · DAWAT</span></li>
+        <li><span class="mono">Education</span><span><b>MA, Audio Technology</b> · University of West London<br><b>BA, Audio Technology</b> · UMBC</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <span class="mono">Contact</span>
+    <h2 style="margin-top:12px">Open to product design roles,<br>full-time or contract.</h2>
+    <div class="ct">
+      <a href="mailto:saad.upsidedown@gmail.com" id="mail">saad.upsidedown@gmail.com</a><button class="copy" id="copy" type="button">Copy</button>
+      <a href="https://www.linkedin.com/in/saad-memon-59429319a" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/daasnomem" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-label="Image detail">
+  <div class="bar2"><span class="mono" id="lbcap"></span><button class="mini" id="lbx" type="button">Close</button></div>
+  <div class="sc"><img id="lbimg" alt=""></div>
+</div>
+
+<script>
+(function(){
+  var reduce = false; try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
+  var bar = document.getElementById('bar');
+  addEventListener('scroll', function(){ bar.classList.toggle('on', scrollY > 8); }, { passive: true });
+
+  /* QAITI roles */
+  var qImgs = document.querySelectorAll('#qframe img'), qTabs = document.querySelectorAll('[data-q]');
+  qTabs.forEach(function(b){ b.addEventListener('click', function(){ var i = +b.dataset.q;
+    qTabs.forEach(function(x){ x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+    qImgs.forEach(function(im, k){ im.classList.toggle('on', k === i); }); }); });
+
+  /* ORBIT versions */
+  var DV = [
+    { bet: 'Give every student a rich card: a type, a sentence, evidence a click away, one primary action.', good: 'Every card was actionable, and the evidence was always close.', lab: 'Why it lost', bad: 'Too deep for a cold read. Labels like “Falling behind” claimed more than the data knew.' },
+    { bet: 'A calm dashboard: next class, a short needs-attention list, a to-do list and shortcuts.', good: 'It reads in seconds. The to-do list survived into the final design.', lab: 'Why it lost', bad: 'Schedule and students sat side by side without talking to each other. It looked like every other school portal.' },
+    { bet: 'Make time the spine. Hang each student off the moment the teacher can act, with one line on why now.', good: 'One glance answers what’s next and who needs me.', lab: 'What it cost', bad: 'Fewer items fit on screen, and anything without a time slot needed a new home.' }
+  ];
+  var oImgs = document.querySelectorAll('#ostage img'), oTabs = document.querySelectorAll('[data-v]');
+  function setV(i){ var d = DV[i];
+    oTabs.forEach(function(x){ x.setAttribute('aria-selected', +x.dataset.v === i ? 'true' : 'false'); });
+    oImgs.forEach(function(im, k){ im.classList.toggle('on', k === i); });
+    document.getElementById('ob').textContent = d.bet; document.getElementById('og').textContent = d.good;
+    document.getElementById('oll').textContent = d.lab; document.getElementById('ol').textContent = d.bad; }
+  oTabs.forEach(function(b){ b.addEventListener('click', function(){ setV(+b.dataset.v); }); });
+  setV(2);
+
+  var LAD = [
+    { c: 92, n: '<b>Falling behind</b> claims a trajectory: that Amir is getting worse. ORBIT has two missed labs. It doesn’t know his grades are dropping, and the teacher reads him differently once she sees it.' },
+    { c: 62, n: '<b>Attendance pattern</b> is closer: it describes what happened. But “pattern” still asserts something from two events.' },
+    { c: 34, n: '<b>Worth checking</b> claims only that a quick look is warranted. That’s exactly what two Tuesday absences support. It shipped.' }
+  ];
+  var lBtns = document.querySelectorAll('[data-l]');
+  function setL(i){ lBtns.forEach(function(x){ x.setAttribute('aria-pressed', +x.dataset.l === i ? 'true' : 'false'); });
+    document.getElementById('lc').style.width = LAD[i].c + '%'; document.getElementById('ln').innerHTML = LAD[i].n; }
+  lBtns.forEach(function(b){ b.addEventListener('click', function(){ setL(+b.dataset.l); }); });
+  setL(2);
+
+  /* lightbox */
+  var lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg');
+  function openLB(img){ lbimg.src = img.currentSrc || img.src; lbimg.alt = img.alt; document.getElementById('lbcap').textContent = img.alt; lb.hidden = false; document.getElementById('lbx').focus(); }
+  document.getElementById('ostage').addEventListener('click', function(){ var im = this.querySelector('img.on'); if (im) openLB(im); });
+  document.getElementById('qframe').addEventListener('click', function(){ var im = this.querySelector('img.on'); if (im) openLB(im); });
+  document.getElementById('qframe').style.cursor = 'zoom-in';
+  document.getElementById('lbx').addEventListener('click', function(){ lb.hidden = true; });
+  addEventListener('keydown', function(e){ if (e.key === 'Escape') lb.hidden = true; });
+
+  /* contact */
+  var cp = document.getElementById('copy');
+  cp.addEventListener('click', function(){ try { navigator.clipboard.writeText('saad.upsidedown@gmail.com').then(function(){ cp.textContent = 'Copied'; setTimeout(function(){ cp.textContent = 'Copy'; }, 1500); }); } catch(e){} });
+
+  /* ================= DIRECTOR: an illustration of the mechanism =================
+     A seeded navigation graph with obstacles. "Native tree": the agent is given
+     destinations and the engine's pathing gets it there along the graph.
+     "Push movement": the agent is steered straight at the target every tick and
+     snags on geometry. Conceptual, not real map data. */
+  (function(){
+    var svg = document.getElementById('dsv'), NS = 'http://www.w3.org/2000/svg';
+    var W = 640, H = 420, seed = 7;
+    function rnd(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    var OB = [ { x: 150, y: 80, w: 90, h: 150 }, { x: 330, y: 200, w: 140, h: 70 }, { x: 420, y: 40, w: 60, h: 110 }, { x: 210, y: 300, w: 70, h: 80 } ];
+    function inOb(x, y, m){ m = m || 0; return OB.some(function(o){ return x > o.x - m && x < o.x + o.w + m && y > o.y - m && y < o.y + o.h + m; }); }
+    function segHits(a, b){ for (var t = 0; t <= 1; t += 0.04) { if (inOb(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, 4)) return true; } return false; }
+    var N = [];
+    while (N.length < 120) { var x = 24 + rnd() * (W - 48), y = 24 + rnd() * (H - 48); if (inOb(x, y, 12)) continue; if (N.some(function(n){ return Math.hypot(n.x - x, n.y - y) < 30; })) continue; N.push({ x: x, y: y, e: [] }); }
+    N.forEach(function(n, i){
+      var near = N.map(function(m, j){ return { j: j, d: Math.hypot(m.x - n.x, m.y - n.y) }; }).filter(function(o){ return o.j !== i; }).sort(function(a, b){ return a.d - b.d; }).slice(0, 4);
+      near.forEach(function(o){ if (o.d < 80 && !segHits(n, N[o.j]) && n.e.indexOf(o.j) < 0) { n.e.push(o.j); N[o.j].e.push(i); } });
+    });
+    function closest(x, y){ var b = 0, bd = 1e9; N.forEach(function(n, i){ var d = Math.hypot(n.x - x, n.y - y); if (d < bd && n.e.length) { bd = d; b = i; } }); return b; }
+    var S = closest(40, 380), WP = [closest(110, 60), closest(560, 80), closest(560, 360)], WPN = ['A', 'B', 'C'];
+    function path(a, b){ var dist = {}, prev = {}, q = [a]; dist[a] = 0; var seen = {};
+      while (q.length) { q.sort(function(i, j){ return dist[i] - dist[j]; }); var u = q.shift(); if (seen[u]) continue; seen[u] = 1; if (u === b) break;
+        N[u].e.forEach(function(v){ var d = dist[u] + Math.hypot(N[u].x - N[v].x, N[u].y - N[v].y); if (dist[v] === undefined || d < dist[v]) { dist[v] = d; prev[v] = u; q.push(v); } }); }
+      var p = [b]; while (p[0] !== a && prev[p[0]] !== undefined) p.unshift(prev[p[0]]); return p; }
+    function el(t, a, p){ var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
+    // draw
+    OB.forEach(function(o){ el('rect', { x: o.x, y: o.y, width: o.w, height: o.h, fill: '#1A1B1F', stroke: '#2A2B2F' }); });
+    var gE = el('g', { stroke: '#2C2E33', 'stroke-width': 1 });
+    N.forEach(function(n, i){ n.e.forEach(function(j){ if (j > i) el('line', { x1: n.x, y1: n.y, x2: N[j].x, y2: N[j].y }, gE); }); });
+    var gTrail = el('g', {});
+    var gN = el('g', { fill: '#3A3C42' });
+    N.forEach(function(n){ n.dot = el('circle', { cx: n.x, cy: n.y, r: 2.2 }, gN); });
+    WP.forEach(function(w, k){ var n = N[w]; el('circle', { cx: n.x, cy: n.y, r: 11, fill: 'none', stroke: '#E0B24A', 'stroke-width': 1.2 }); var t = el('text', { x: n.x + 15, y: n.y + 4, fill: '#E0B24A', 'font-family': 'IBM Plex Mono, monospace', 'font-size': 12 }); t.textContent = WPN[k]; });
+    var sN = N[S]; var st = el('text', { x: sN.x + 12, y: sN.y + 4, fill: '#8D8C86', 'font-family': 'IBM Plex Mono, monospace', 'font-size': 11 }); st.textContent = 'SPAWN';
+    var enemy = { x: N[WP[2]].x + 30, y: N[WP[2]].y - 50 };
+    var en = el('circle', { cx: enemy.x, cy: enemy.y, r: 6, fill: '#E0866F', opacity: 0 });
+    var agent = el('circle', { cx: sN.x, cy: sN.y, r: 7, fill: '#E7E6E1' });
+    var ring = el('circle', { cx: sN.x, cy: sN.y, r: 7, fill: 'none', stroke: '#E7E6E1', opacity: 0 });
+
+    var mode = 'bt', running = false, raf = 0;
+    var bt = document.getElementById('bt'), read = document.getElementById('dread'), stat = document.getElementById('dstat'), run = document.getElementById('drun');
+    var TREES = {
+      bt: [ ['Selector', 0], ['Sequence: authored route', 1], ['MoveTo A', 2], ['MoveTo B', 2], ['MoveTo C', 2], ['Native combat', 1] ],
+      low: [ ['Every tick', 0], ['Aim velocity at target', 1], ['Inject input', 1] ]
+    };
+    var READ = {
+      bt: 'Director issues three destinations as native tree actions. The engine’s own pathfinding and locomotion get there, then its own combat takes over.',
+      low: 'The plugin overwrites movement directly, every tick, straight at the target. Nothing knows about walls, so the bot snags and stalls.'
+    };
+    function renderTree(active, done, failed){
+      bt.innerHTML = TREES[mode].map(function(r, i){ var c = 'l' + r[1]; if (i === active) c += ' act'; if (done && done.indexOf(i) >= 0) c += ' done'; if (failed === i) c += ' fail'; return '<li class="' + c + '">' + r[0] + '</li>'; }).join('');
+    }
+    function reset(){ cancelAnimationFrame(raf); running = false; gTrail.innerHTML = ''; agent.setAttribute('cx', sN.x); agent.setAttribute('cy', sN.y); ring.setAttribute('opacity', 0); en.setAttribute('opacity', 0); N.forEach(function(n){ n.dot.setAttribute('fill', '#3A3C42'); }); renderTree(-1, []); read.textContent = READ[mode]; stat.textContent = 'Ready'; run.textContent = 'Run scenario'; }
+    function trail(a, b, col){ el('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: col, 'stroke-width': 1.6, 'stroke-linecap': 'round' }, gTrail); }
+    function play(){
+      reset(); running = true; run.textContent = 'Running…';
+      if (mode === 'bt') {
+        var legs = [], cur = S; WP.forEach(function(w){ legs.push(path(cur, w)); cur = w; });
+        var li = 0, pi = 0, t = 0, done = [], pos = { x: sN.x, y: sN.y };
+        renderTree(2, done); stat.textContent = 'MoveTo A';
+        (function step(){
+          var leg = legs[li]; var a = N[leg[pi]], b = N[leg[Math.min(pi + 1, leg.length - 1)]];
+          var seg = Math.max(1, Math.hypot(b.x - a.x, b.y - a.y)); t += (reduce ? 1 : 2.4) / seg;
+          if (t >= 1 || pi >= leg.length - 1) {
+            if (pi < leg.length - 1) { trail(a, b, '#E7E6E1'); b.dot.setAttribute('fill', '#8D8C86'); }
+            t = 0; pi++;
+            if (pi >= leg.length - 1) { done.push(2 + li); li++; pi = 0;
+              if (li >= legs.length) { done.push(1); renderTree(5, done); stat.textContent = 'Native combat'; en.setAttribute('opacity', 1);
+                agent.setAttribute('cx', N[WP[2]].x); agent.setAttribute('cy', N[WP[2]].y);
+                el('line', { x1: N[WP[2]].x, y1: N[WP[2]].y, x2: enemy.x, y2: enemy.y, stroke: '#E0866F', 'stroke-dasharray': '3 4' }, gTrail);
+                ring.setAttribute('cx', N[WP[2]].x); ring.setAttribute('cy', N[WP[2]].y); ring.setAttribute('opacity', 1);
+                read.textContent = 'Three authored moves, in order, then a clean handover to the engine’s own combat behaviour. This handover works in DIRECTOR today.';
+                running = false; run.textContent = 'Run again'; return; }
+              renderTree(2 + li, done); stat.textContent = 'MoveTo ' + WPN[li];
+            }
+            raf = requestAnimationFrame(step); return;
+          }
+          pos.x = a.x + (b.x - a.x) * t; pos.y = a.y + (b.y - a.y) * t;
+          agent.setAttribute('cx', pos.x); agent.setAttribute('cy', pos.y);
+          raf = requestAnimationFrame(step);
+        })();
+      } else {
+        var p = { x: sN.x, y: sN.y }, tg = [N[WP[0]], N[WP[1]]], ti = 0, target = tg[0], ticks = 0, stuck = 0, last = { x: p.x, y: p.y };
+        renderTree(1, []); stat.textContent = 'Overriding movement';
+        (function step(){
+          ticks++;
+          var dx = target.x - p.x, dy = target.y - p.y, d = Math.hypot(dx, dy) || 1;
+          if (d < 5 && ti === 0) { ti = 1; target = tg[1]; stat.textContent = 'Reached A in open space · heading to B'; }
+          var nx = p.x + dx / d * 2.2 + (rnd() - .5) * 1.6, ny = p.y + dy / d * 2.2 + (rnd() - .5) * 1.6;
+          if (inOb(nx, ny, 7)) { nx = p.x + (rnd() - .5) * 2; ny = p.y + (rnd() - .5) * 2; if (inOb(nx, ny, 7)) { nx = p.x; ny = p.y; } stuck++; }
+          if (ticks % 3 === 0) { trail(last, { x: nx, y: ny }, '#E0866F'); last = { x: nx, y: ny }; }
+          p.x = nx; p.y = ny; agent.setAttribute('cx', p.x); agent.setAttribute('cy', p.y);
+          renderTree(ticks % 2 ? 1 : 2, []);
+          if (stuck > 90 || ticks > 900) { renderTree(-1, [], 1); stat.textContent = 'Stalled against geometry'; read.textContent = 'Steering from below the engine means fighting its own systems. In this illustration it copes in open space, then stalls on the first wall between A and B.'; running = false; run.textContent = 'Run again'; return; }
+          raf = requestAnimationFrame(step);
+        })();
+      }
+    }
+    document.querySelectorAll('[data-m]').forEach(function(b){ b.addEventListener('click', function(){ mode = b.dataset.m; document.querySelectorAll('[data-m]').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); reset(); }); });
+    run.addEventListener('click', function(){ if (!running) play(); });
+    reset();
+  })();
+
+  /* ================= PICK =================
+     data -> validate(scan) -> transition(state) -> effects -> feedback + render. */
+  (function(){
+    var root = document.getElementById('pick'); if (!root) return;
+    var AC = null, soundOn = false;
+    function ensure(){ if (AC) return; try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ AC = null; } }
+    var MUG = { blue: '#3B6FD8', green: '#3F9A5C', white: '#F4F4F2', cream: '#E6D3A6', black: '#26292E', grey: '#8A8F98' };
+    var TOTES = [{ id: 'T1', col: '#E5483F', pos: 'top left' }, { id: 'T2', col: '#3B6FD8', pos: 'top middle' }, { id: 'T3', col: '#F2B33D', pos: 'top right' }, { id: 'T4', col: '#34D399', pos: 'bottom left' }];
+    var SCENARIO = { wave: 'Wave 14', truck: '18:00', dock: 'Dock 4', tasks: [
+      { loc: 'C-14-03-B', where: 'Aisle 14 · Shelf 3 · Bay B', next: 'C-14-03-C', sku: '4012-88', name: 'Blue mug', col: 'blue', qty: 3, stock: 6, tote: 'T2', look: { sku: '4012-86', name: 'Green mug', col: 'green' } },
+      { loc: 'C-14-05-A', where: 'Aisle 14 · Shelf 5 · Bay A', next: 'C-14-05-B', sku: '4012-80', name: 'White mug', col: 'white', qty: 2, stock: 1, tote: 'T4', look: { sku: '4012-81', name: 'Cream mug', col: 'cream' } },
+      { loc: 'C-15-02-D', where: 'Aisle 15 · Shelf 2 · Bay D', next: 'C-15-02-C', sku: '4012-90', name: 'Black mug', col: 'black', qty: 2, stock: 5, tote: 'T1', look: { sku: '4012-91', name: 'Grey mug', col: 'grey' } } ] };
+    var S;
+    function fresh(){ return { t: 0, step: 'location', picked: 0, err: null, short: 0, stock: SCENARIO.tasks.map(function(k){ return k.stock; }), paused: false, compare: false, net: true, failNext: false, queue: [], seq: 0, log: [], aim: null, last: null, lastRec: null }; }
+    function task(){ return SCENARIO.tasks[S.t]; }
+    function validate(scan, st){
+      var k = SCENARIO.tasks[st.t];
+      if (st.step === 'batch') return { kind: 'unexpected', msg: 'This batch is finished.' };
+      if (st.step === 'location' || st.step === 'done') {
+        var target = st.step === 'done' ? SCENARIO.tasks[st.t + 1] : k;
+        if (!target) return { kind: 'unexpected', msg: 'This batch is finished.' };
+        if (scan.type !== 'location') return { kind: 'unexpected', msg: 'Scan the shelf label first.' };
+        return scan.code === target.loc ? { kind: 'ok-location' } : { kind: 'wrong-place', what: 'shelf', got: scan.code, want: target.loc };
+      }
+      if (st.step === 'product') {
+        if (scan.type === 'location') return scan.code === k.loc ? { kind: 'repeat' } : { kind: 'wrong-place', what: 'shelf', got: scan.code, want: k.loc };
+        if (scan.type === 'tote') return { kind: 'unexpected', msg: 'Still need ' + (k.qty - st.picked) + ' more. Then the tote.' };
+        if (scan.code !== k.sku) return { kind: 'wrong-product', got: scan.code, gotName: k.look.name, want: k.sku };
+        if (st.stock[st.t] <= 0) return { kind: 'unexpected', msg: 'That bin is empty. If there are no more, tap “Can’t find enough”.' };
+        return { kind: 'count' };
+      }
+      if (st.step === 'tote') {
+        if (scan.type === 'product') return { kind: 'unexpected', msg: 'You have ' + st.picked + '. Put them in ' + k.tote + '.' };
+        if (scan.type === 'location') return { kind: 'unexpected', msg: 'Put the mugs in ' + k.tote + ' first.' };
+        return scan.code === k.tote ? { kind: 'complete' } : { kind: 'wrong-place', what: 'tote', got: scan.code, want: k.tote };
+      }
+      if (st.step === 'confirm') return { kind: 'unexpected', msg: 'Answer the question on screen first.' };
+      return { kind: 'unexpected', msg: '' };
+    }
+    function transition(st, res){
+      var k = SCENARIO.tasks[st.t], fx = [res.kind];
+      if (res.kind === 'ok-location') { if (st.step === 'done') st.t++; st.step = 'product'; st.picked = 0; st.short = 0; st.err = null; }
+      else if (res.kind === 'count') { st.picked++; st.stock[st.t]--; st.err = null; if (st.picked >= k.qty) st.step = 'tote'; }
+      else if (res.kind === 'complete') { st.err = null; record(st); st.step = st.t === SCENARIO.tasks.length - 1 ? 'batch' : 'done'; fx = ['complete']; }
+      else if (res.kind === 'wrong-product' || res.kind === 'wrong-place' || res.kind === 'unexpected') { if (st.step !== 'confirm') st.err = res; }
+      else if (res.kind === 'repeat') st.err = null;
+      return fx;
+    }
+    function shortStart(st){ if (st.step !== 'product') return []; st.step = 'confirm'; st.err = null; return ['exception']; }
+    function shortAnswer(st, yes){ var k = SCENARIO.tasks[st.t]; if (st.step !== 'confirm') return []; if (!yes) { st.step = 'product'; return ['ok']; }
+      st.short = k.qty - st.picked; if (st.picked === 0) { record(st); st.step = st.t === SCENARIO.tasks.length - 1 ? 'batch' : 'done'; return ['complete']; } st.step = 'tote'; return ['ok']; }
+    function record(st){ var k = SCENARIO.tasks[st.t]; var r = { id: ++st.seq, label: st.picked + ' × ' + k.name + ' → ' + k.tote + (st.short ? ' (' + st.short + ' short)' : ''), status: 'local' }; st.queue.push(r); st.lastRec = r; flush(); }
+    var flushing = false;
+    function flush(){
+      if (flushing) return;
+      var r = S.queue.filter(function(x){ return x.status === 'local' || x.status === 'failed'; })[0];
+      if (!r || !S.net) { render(); return; }
+      flushing = true; r.status = 'sending'; render();
+      var willFail = S.failNext;
+      setTimeout(function(){ flushing = false;
+        if (!S.net) { r.status = 'local'; render(); return; }
+        if (willFail) { S.failNext = false; r.status = 'failed'; syncFailBtn(); feedback(['failed']); logEvent('failed', { label: r.label }); render(); setTimeout(flush, 2000); return; }
+        r.status = 'confirmed'; feedback(['confirmed']); logEvent('confirmed', { label: r.label }); render(); flush();
+      }, reduce ? 300 : 900);
+    }
+    function syncChip(){ var q = S.queue, c = function(s){ return q.filter(function(x){ return x.status === s; }).length; }, local = c('local'), sending = c('sending'), failed = c('failed'), ok = c('confirmed');
+      if (!S.net) return { cls: 'off', txt: 'Offline' + (local ? ' · ' + local + ' saved on device' : '') };
+      if (failed) return { cls: 'fail', txt: failed + ' not sent · retrying' };
+      if (sending) return { cls: 'busy', txt: 'Sending ' + (sending + local) };
+      if (local) return { cls: 'busy', txt: local + ' waiting' };
+      return { cls: 'on', txt: ok ? ok + ' confirmed' : 'Online' }; }
+    var HAPTIC = { ok: [18], count: [14], 'ok-location': [18], 'wrong-product': [110, 70, 110, 70, 110], 'wrong-place': [420], unexpected: [60, 60, 60], complete: [30, 40, 30], exception: [200, 100, 200], failed: [80, 60, 80] };
+    function tone(f, d, type, vol, at, f2){ if (!soundOn || !AC) return;
+      var t = AC.currentTime + (at || 0), o = AC.createOscillator(), g = AC.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.004); g.gain.setValueAtTime(vol, t + Math.max(0.005, d - 0.03)); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + 0.02); }
+    var SOUND = {
+      ok: function(){ tone(1760, 0.035, 'sine', 0.16); tone(2640, 0.03, 'sine', 0.08, 0.03); },
+      'ok-location': function(){ SOUND.ok(); },
+      count: function(n){ var f = 1320 * Math.pow(1.122, (n || 1) - 1); tone(f, 0.04, 'sine', 0.17); tone(f * 1.5, 0.03, 'sine', 0.06, 0.035); },
+      'wrong-product': function(){ [0, 0.18, 0.36].forEach(function(a){ tone(196, 0.11, 'square', 0.07, a); tone(207.6, 0.11, 'square', 0.04, a); }); },
+      'wrong-place': function(){ tone(175, 0.42, 'square', 0.07, 0, 150); tone(117, 0.42, 'sine', 0.08); },
+      unexpected: function(){ tone(523, 0.09, 'triangle', 0.1); tone(392, 0.11, 'triangle', 0.1, 0.12); },
+      complete: function(){ tone(880, 0.07, 'sine', 0.13); tone(1108.7, 0.07, 'sine', 0.13, 0.07); tone(1318.5, 0.22, 'sine', 0.13, 0.14); tone(659.3, 0.3, 'triangle', 0.05, 0.14); },
+      exception: function(){ [0, 0.32].forEach(function(a){ tone(660, 0.14, 'triangle', 0.12, a); tone(554, 0.14, 'triangle', 0.12, a + 0.16); }); },
+      offline: function(){ tone(660, 0.12, 'sine', 0.08); tone(495, 0.18, 'sine', 0.08, 0.12); },
+      confirmed: function(){ tone(2093, 0.025, 'sine', 0.05); },
+      failed: function(){ tone(330, 0.1, 'triangle', 0.08); tone(311, 0.12, 'triangle', 0.08, 0.12); }
+    };
+    var dev = document.getElementById('pk-dev'), screenEl = document.getElementById('pk-screen');
+    function feedback(fx){ fx.forEach(function(k){ if (SOUND[k]) SOUND[k](k === 'count' ? S.picked : 0);
+      try { if (HAPTIC[k] && navigator.vibrate) navigator.vibrate(HAPTIC[k]); } catch(e){}
+      if (k === 'wrong-product' || k === 'wrong-place') bump('pk-buzz'); }); }
+    function bump(cls){ if (reduce) return; dev.classList.remove(cls); void dev.offsetWidth; dev.classList.add(cls); }
+    var WHY = {
+      'ok-location': 'A correct scan changes the screen as little as possible, so attention goes straight back to the shelf.',
+      count: 'The count is the largest thing on screen and the tick rises with each unit, so progress can be tracked at arm’s length or by ear.',
+      'wrong-product': 'Look-alike products are the likeliest mistake, so this is the loudest state: the count freezes and the whole screen turns red.',
+      'wrong-place': 'A wrong location gets a different signal from a wrong product because the recovery is different: move, rather than swap the item.',
+      unexpected: 'Out of order is not an error. Amber and a repeated instruction cost less attention than an alarm, and keep red meaningful.',
+      repeat: 'A harmless double scan is ignored. Flagging it would teach people to stop trusting the feedback.',
+      complete: 'The pick is saved on the device before anything else. Completion is the only rising sound.',
+      exception: 'Reporting a shortage changes a customer’s order, so it needs a deliberate answer. Routine scans never ask for confirmation.',
+      declined: 'Back to the task with the count unchanged.',
+      shortok: 'The shortage travels with the pick, so the order is flagged instead of going out silently incomplete.',
+      offline: 'Wi-Fi drops are routine on a warehouse floor. Picking continues, every pick is saved on the device, and nothing claims to be sent.',
+      online: 'Saved picks go out in order, oldest first.',
+      confirmed: 'Only a reply from the server turns a pick from saved into confirmed.',
+      failed: 'The retry runs by itself. A failed send never blocks the picker.',
+      paused: 'Interruptions are normal. The task is held at the same step, count and tote.',
+      resumed: 'Same step, same count, same tote. Nothing to reconstruct from memory.',
+      compare: 'Same moment, same data. A typical screen gives every field equal weight, so the picker has to find the one line that matters.'
+    };
+    var SIGNAL = { location: 'Shelf label', product: 'Product barcode', tote: 'Tote label' };
+    var log = document.getElementById('pk-log');
+    function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function logEvent(kind, d){
+      var e = { kind: kind, sig: '', val: '', fb: '', why: WHY[kind] || '' }; d = d || {};
+      if (d.scan) e.sig = SIGNAL[d.scan.type] + ' ' + d.scan.code;
+      var r = d.res || {};
+      if (kind === 'ok-location') { e.val = 'Matches the task'; e.fb = 'Tick · next step'; }
+      else if (kind === 'count') { e.val = 'Right product · ' + d.n + ' of ' + d.q; e.fb = 'Tick ' + d.n + ' · count up'; }
+      else if (kind === 'wrong-product') { e.val = 'Different product: ' + r.gotName; e.fb = 'Red · 3 low pulses · count frozen'; }
+      else if (kind === 'wrong-place') { e.val = 'Wrong ' + r.what + ': expected ' + r.want; e.fb = 'Red · 1 long low tone'; }
+      else if (kind === 'unexpected') { e.val = r.msg || 'Out of order'; e.fb = 'Amber · 2 soft tones'; }
+      else if (kind === 'repeat') { e.val = 'Same shelf again'; e.fb = 'Nothing'; }
+      else if (kind === 'complete') { e.val = 'Right tote'; e.fb = 'Rising chime · saved on device'; }
+      else if (kind === 'exception') { e.sig = '“Can’t find enough”'; e.val = 'Order would change'; e.fb = 'Amber · asks first'; }
+      else if (kind === 'declined') { e.sig = '“Keep looking”'; e.val = 'No change'; e.fb = 'Back to picking'; }
+      else if (kind === 'shortok') { e.sig = '“Report short”'; e.val = d.n + ' short on ' + d.name; e.fb = 'Short recorded'; }
+      else if (kind === 'offline') { e.sig = 'Wi-Fi dropped'; e.val = 'Server unreachable'; e.fb = 'Soft fall · “Offline” chip'; }
+      else if (kind === 'online') { e.sig = 'Wi-Fi back'; e.val = S.queue.filter(function(x){ return x.status !== 'confirmed'; }).length + ' picks waiting'; e.fb = 'Sending in order'; }
+      else if (kind === 'confirmed') { e.sig = 'Server reply'; e.val = 'Accepted: ' + d.label; e.fb = 'Faint tick · chip updates'; }
+      else if (kind === 'failed') { e.sig = 'Server reply'; e.val = 'Rejected (simulated): ' + d.label; e.fb = 'Retry in 2 s'; }
+      else if (kind === 'paused') { e.sig = 'Radio call'; e.val = 'Task held'; e.fb = 'Paused screen'; }
+      else if (kind === 'resumed') { e.sig = 'Back to work'; e.val = 'Same step restored'; e.fb = 'Picks up where it stopped'; }
+      else if (kind === 'compare') { e.sig = 'You'; e.val = d.on ? 'Typical screen on' : 'PICK screen back'; e.fb = d.on ? '14 fields' : '1 instruction'; }
+      S.log.unshift(e); S.log = S.log.slice(0, 4);
+      log.innerHTML = S.log.map(function(x, i){ return '<li class="' + (i === 0 ? 'new ' : '') + 'k-' + x.kind + '"><div class="pk-trio"><span><em>Input</em>' + esc(x.sig) + '</span><span><em>Check</em>' + esc(x.val) + '</span><span><em>Response</em>' + esc(x.fb) + '</span></div>' + (i === 0 && x.why ? '<p>' + esc(x.why) + '</p>' : '') + '</li>'; }).join('');
+    }
+    function mugSVG(col, w){ var c = MUG[col]; return '<svg viewBox="0 0 40 40" width="' + (w || 40) + '" height="' + (w || 40) + '" aria-hidden="true"><path d="M28 15h3a5 5 0 0 1 0 10h-3" fill="none" stroke="' + c + '" stroke-width="3"/><path d="M9 11h19v16a6 6 0 0 1-6 6h-7a6 6 0 0 1-6-6z" fill="' + c + '" stroke="rgba(0,0,0,.28)" stroke-width="1"/><ellipse cx="18.5" cy="11" rx="9.5" ry="2" fill="rgba(0,0,0,.18)"/></svg>'; }
+    function totePos(id){ return TOTES.filter(function(x){ return x.id === id; })[0]; }
+    var STEPS = ['location', 'product', 'tote'];
+    function stepBar(){ var idx = S.step === 'done' || S.step === 'batch' ? 3 : S.step === 'confirm' ? 1 : STEPS.indexOf(S.step); return '<div class="ps-steps" aria-hidden="true">' + ['Shelf', 'Product', 'Tote'].map(function(l, i){ return '<span class="' + (i < idx ? 'done' : i === idx ? 'cur' : '') + '">' + l + '</span>'; }).join('') + '</div>'; }
+    function statusBar(){ var c = syncChip(); return '<div class="ps-bar"><span>Pick ' + (S.t + 1) + '/' + SCENARIO.tasks.length + ' · ' + SCENARIO.wave + '</span><span class="ps-net ' + c.cls + '">' + c.txt + '</span></div>'; }
+    function beam(){ return '<div class="ps-beam"><i aria-hidden="true"></i>' + (S.aim ? 'Aimed at <b>' + S.aim.code + '</b>' : 'Nothing aimed') + '</div>'; }
+    function recState(r){ return !r ? '' : r.status === 'confirmed' ? 'Confirmed by server' : r.status === 'sending' ? 'Saved on device · sending' : r.status === 'failed' ? 'Saved on device · send failed, retrying' : 'Saved on device · not sent yet'; }
+    function renderScreen(){
+      var k = task(), h = statusBar(), cls = 'ok';
+      if (S.paused) { screenEl.className = 'pk-screen pause'; screenEl.innerHTML = h + '<div class="ps-main"><span class="ps-k">Paused</span><span class="ps-big">' + (S.step === 'location' ? k.loc : S.step === 'done' ? 'Next: ' + (SCENARIO.tasks[S.t + 1] || k).loc : k.name) + '</span><span class="ps-sub">' + (S.step === 'product' ? S.picked + ' of ' + k.qty + ' picked · ' + k.loc : S.step === 'tote' ? S.picked + ' ready for ' + k.tote : 'Nothing lost') + '</span></div><button type="button" class="ps-act" data-act="resume">Resume</button>'; return; }
+      if (S.compare) { screenEl.className = 'pk-screen typical'; screenEl.innerHTML = '<div class="ty-h">WMS Mobile v4.2 · Picking</div><table class="ty"><tr><td>Wave</td><td>W-0014</td></tr><tr><td>Order</td><td>SO-118243</td></tr><tr><td>Line</td><td>' + (S.t + 1) + ' / 3</td></tr><tr><td>Zone</td><td>C</td></tr><tr><td>Loc</td><td>' + k.loc + '</td></tr><tr><td>Alt loc</td><td>' + k.next + '</td></tr><tr><td>SKU</td><td>' + k.sku + '</td></tr><tr><td>Desc</td><td>MUG CER 350ML ' + k.col.toUpperCase() + '</td></tr><tr><td>UOM</td><td>EA</td></tr><tr><td>Qty req</td><td>' + k.qty + '</td></tr><tr><td>Qty pick</td><td>' + S.picked + '</td></tr><tr><td>Tote</td><td>' + k.tote + '</td></tr><tr><td>Status</td><td>' + S.step.toUpperCase() + '</td></tr><tr><td>Due</td><td>' + SCENARIO.truck + '</td></tr></table><div class="ty-f">F1 Short · F2 Skip · F3 Info · F4 Menu</div>'; return; }
+      var main = '', act = '';
+      if (S.err) { var e = S.err;
+        if (e.kind === 'unexpected') { cls = 'warn'; main = '<span class="ps-k">Not yet</span><span class="ps-mid">' + esc(e.msg) + '</span>'; }
+        else if (e.kind === 'wrong-product') { cls = 'err'; main = '<span class="ps-k">Wrong product</span><span class="ps-big">Put it back</span><span class="ps-sub">That’s the ' + esc(e.gotName.toLowerCase()) + ' (' + e.got + ')</span><div class="ps-want">' + mugSVG(k.col, 46) + '<span>Scan <b>' + k.name + '</b><br>' + k.sku + '</span></div><span class="ps-count">' + S.picked + ' / ' + k.qty + '</span>'; }
+        else { cls = 'err'; main = '<span class="ps-k">Wrong ' + e.what + '</span><span class="ps-big">' + (e.what === 'tote' ? 'Use ' + e.want : 'Go to ' + e.want) + '</span><span class="ps-sub">You scanned ' + e.got + '</span>' + (e.what === 'tote' ? '<div class="ps-tote" style="--tc:' + totePos(e.want).col + '">' + e.want + '</div>' : ''); }
+        screenEl.className = 'pk-screen ' + cls; screenEl.innerHTML = h + stepBar() + '<div class="ps-main">' + main + '</div>' + (S.step === 'product' && e.kind === 'unexpected' ? '<button type="button" class="ps-act ghost" data-act="short">Can’t find enough</button>' : '') + beam(); return; }
+      if (S.step === 'location') { main = '<span class="ps-k">Go to</span><span class="ps-loc">' + k.loc + '</span><span class="ps-sub">' + k.where + '</span>'; act = '<div class="ps-hint">Scan the shelf label</div>'; }
+      else if (S.step === 'product') { main = '<span class="ps-k">Pick</span><div class="ps-prod">' + mugSVG(k.col, 64) + '<div><span class="ps-big">' + k.name + '</span><span class="ps-sub">' + k.sku.slice(0, 5) + '<b>' + k.sku.slice(5) + '</b> · 350 ml</span></div></div><span class="ps-count" aria-label="' + S.picked + ' of ' + k.qty + '">' + S.picked + '<small> / ' + k.qty + '</small></span>'; act = '<button type="button" class="ps-act ghost" data-act="short">Can’t find enough</button>'; }
+      else if (S.step === 'confirm') { cls = 'warn'; main = '<span class="ps-k">Report short?</span><span class="ps-big">' + S.picked + ' of ' + k.qty + '</span><span class="ps-sub">The order will be marked ' + (k.qty - S.picked) + ' short</span>'; act = '<div class="ps-two"><button type="button" class="ps-act" data-act="short-yes">Report ' + (k.qty - S.picked) + ' short</button><button type="button" class="ps-act ghost" data-act="short-no">Keep looking</button></div>'; }
+      else if (S.step === 'tote') { var tp = totePos(k.tote); main = '<span class="ps-k">Put ' + S.picked + ' in</span><div class="ps-tote" style="--tc:' + tp.col + '">' + k.tote + '</div><span class="ps-sub">Cart, ' + tp.pos + (S.short ? ' · ' + S.short + ' short' : '') + '</span>'; act = '<div class="ps-hint">Scan the tote label</div>'; }
+      else if (S.step === 'done') { var nx = SCENARIO.tasks[S.t + 1]; cls = 'good'; main = '<span class="ps-k">✓ ' + (S.picked ? S.picked + ' in ' + k.tote : 'Reported short') + '</span><span class="ps-rec">' + recState(S.lastRec) + '</span><span class="ps-mid">Next</span><span class="ps-loc">' + nx.loc + '</span><span class="ps-sub">' + nx.where + '</span>'; act = '<div class="ps-hint">Scan the next shelf</div>'; }
+      else if (S.step === 'batch') { cls = 'good'; main = '<span class="ps-k">✓ Batch done</span><span class="ps-big">Take the cart to ' + SCENARIO.dock + '</span><span class="ps-sub">Truck ' + SCENARIO.truck + ' · ' + S.queue.filter(function(x){ return x.status === 'confirmed'; }).length + ' of ' + S.queue.length + ' picks confirmed by server</span>'; act = '<button type="button" class="ps-act" data-act="restart">Start again</button>'; }
+      screenEl.className = 'pk-screen ' + cls; screenEl.innerHTML = h + stepBar() + '<div class="ps-main">' + main + '</div>' + act + beam();
+    }
+    var scene = document.getElementById('pk-scene');
+    function tgt(type, code){ var aimed = S.aim && S.aim.type === type && S.aim.code === code; return ' data-scan="' + type + '" data-code="' + code + '" aria-pressed="' + (aimed ? 'true' : 'false') + '"'; }
+    function badge(type, code){ var l = S.last && S.last.type === type && S.last.code === code ? S.last : null; return l ? '<span class="sc-res ' + l.cls + '" aria-hidden="true">' + (l.cls === 'ok' ? '✓' : l.cls === 'err' ? '✕' : '!') + '</span>' : ''; }
+    function renderScene(){
+      var k = S.step === 'done' ? SCENARIO.tasks[S.t + 1] : task(), here = S.step !== 'location' && S.step !== 'done' && S.step !== 'batch';
+      var labels = [k.loc, k.next].sort();
+      var html = '<div class="sc-shelf"><span class="mono sc-cap">Shelf labels</span><div class="sc-row">' + labels.map(function(l){ return '<button type="button" class="sc-label"' + tgt('location', l) + ' aria-label="Shelf label ' + l + '"><span class="bc" aria-hidden="true"></span>' + l + badge('location', l) + '</button>'; }).join('') + '</div></div>';
+      var bins = [{ sku: k.sku, name: k.name, col: k.col, n: S.step === 'done' ? k.stock : S.stock[SCENARIO.tasks.indexOf(k)] }, { sku: k.look.sku, name: k.look.name, col: k.look.col, n: 4 }];
+      if (k.sku.slice(-1) > k.look.sku.slice(-1)) bins.reverse();
+      html += '<div class="sc-shelf"><span class="mono sc-cap">Bins' + (here ? '' : ' · scan the shelf first') + '</span><div class="sc-row">' + bins.map(function(b){ var mugs = ''; for (var i = 0; i < Math.min(b.n, 6); i++) mugs += mugSVG(b.col, 26); return '<button type="button" class="sc-bin' + (b.n ? '' : ' empty') + '"' + tgt('product', b.sku) + ' aria-label="' + b.name + ', barcode ' + b.sku + '"><span class="mugs">' + (mugs || '<em>empty</em>') + '</span><span class="sc-meta"><b>' + b.name + '</b><span class="mono">' + b.sku + '</span></span>' + badge('product', b.sku) + '</button>'; }).join('') + '</div></div>';
+      html += '<div class="sc-shelf"><span class="mono sc-cap">Your cart</span><div class="sc-cart">' + TOTES.map(function(t){ return '<button type="button" class="sc-tote"' + tgt('tote', t.id) + ' style="--tc:' + t.col + '" aria-label="Tote ' + t.id + '">' + t.id + badge('tote', t.id) + '</button>'; }).join('') + '</div></div>';
+      scene.innerHTML = html;
+    }
+    var live = document.getElementById('pk-live');
+    function render(){ renderScreen(); renderScene(); }
+    function scan(sc){ if (S.paused || S.compare) return; if (AC && AC.state === 'suspended') AC.resume(); bump('pk-scan');
+      var k = task(), res = validate(sc, S), fx = transition(S, res);
+      S.last = { type: sc.type, code: sc.code, cls: /^(wrong)/.test(res.kind) ? 'err' : res.kind === 'unexpected' ? 'warn' : 'ok' };
+      if (res.kind === 'count') logEvent('count', { scan: sc, n: S.picked, q: k.qty }); else logEvent(res.kind, { scan: sc, res: res });
+      feedback(fx); render(); live.textContent = screenEl.innerText.replace(/\s+/g, ' ').slice(0, 220); }
+    var hint = document.getElementById('pk-hint'), hintT = 0, HINT = hint.textContent;
+    function say(msg){ hint.textContent = msg; hint.classList.add('on'); clearTimeout(hintT); hintT = setTimeout(function(){ hint.classList.remove('on'); hint.textContent = HINT; }, 2600); }
+    function trigger(){ if (S.paused) { say('Paused. Resume on the handheld first.'); return; } if (S.compare) { say('Showing the typical screen. Switch back to scan.'); return; }
+      if (!S.aim) { say('Nothing in the beam. Aim at a label, a bin or a tote first.'); bump('pk-scan'); return; } scan(S.aim); }
+    function aim(type, code){ if (S.aim && S.aim.type === type && S.aim.code === code) { trigger(); return; } S.aim = { type: type, code: code }; S.last = null; render(); }
+    document.getElementById('pk-trig').addEventListener('click', trigger);
+    dev.addEventListener('keydown', function(e){ if ((e.code === 'Space' || e.key === ' ') && e.target === dev) { e.preventDefault(); trigger(); } });
+    scene.addEventListener('click', function(e){ var b = e.target.closest('[data-scan]'); if (b) aim(b.getAttribute('data-scan'), b.getAttribute('data-code')); });
+    screenEl.addEventListener('click', function(e){ var b = e.target.closest('[data-act]'); if (!b) return; var a = b.getAttribute('data-act'), k = task();
+      if (a === 'short') { feedback(shortStart(S)); logEvent('exception'); }
+      else if (a === 'short-no') { shortAnswer(S, false); logEvent('declined'); feedback(['ok']); }
+      else if (a === 'short-yes') { var n = k.qty - S.picked; var fx2 = shortAnswer(S, true); logEvent('shortok', { n: n, name: k.name }); feedback(fx2); }
+      else if (a === 'resume') { S.paused = false; logEvent('resumed'); feedback(['ok']); syncInt(); }
+      else if (a === 'restart') { reset(); return; }
+      render(); dev.focus({ preventScroll: true }); });
+    document.querySelectorAll('[data-net]').forEach(function(b){ b.addEventListener('click', function(){ var on = b.getAttribute('data-net') === 'on'; if (on === S.net) return; S.net = on;
+      document.querySelectorAll('[data-net]').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      if (on) { logEvent('online'); flush(); } else { logEvent('offline'); feedback(['offline']); } render(); }); });
+    var failBtn = document.getElementById('pk-fail');
+    function syncFailBtn(){ failBtn.setAttribute('aria-pressed', S.failNext ? 'true' : 'false'); failBtn.textContent = S.failNext ? 'Next send will fail' : 'Next send fails'; }
+    failBtn.addEventListener('click', function(){ S.failNext = !S.failNext; syncFailBtn(); });
+    var intBtn = document.getElementById('pk-int');
+    function syncInt(){ intBtn.textContent = S.paused ? 'Resume the picker' : 'Interrupt the picker'; }
+    intBtn.addEventListener('click', function(){ if (S.step === 'batch') return; S.paused = !S.paused; logEvent(S.paused ? 'paused' : 'resumed'); syncInt(); render(); });
+    var cmpBtn = document.getElementById('pk-cmp');
+    cmpBtn.addEventListener('click', function(){ S.compare = !S.compare; cmpBtn.setAttribute('aria-pressed', S.compare ? 'true' : 'false'); cmpBtn.textContent = S.compare ? 'Back to PICK' : 'Show a typical screen'; logEvent('compare', { on: S.compare }); render(); });
+    var sndB = document.getElementById('pk-snd');
+    function setSnd(on){ soundOn = on; if (on) { ensure(); if (AC && AC.state === 'suspended') AC.resume(); } sndB.textContent = on ? 'Sound on' : 'Sound off'; sndB.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    sndB.addEventListener('click', function(){ setSnd(!soundOn); });
+    document.querySelectorAll('.pk-cues [data-cue]').forEach(function(b){ b.addEventListener('click', function(){ var k = b.getAttribute('data-cue'); if (!soundOn) setSnd(true);
+      setTimeout(function(){ if (k === 'count') { [1, 2, 3].forEach(function(n, i){ setTimeout(function(){ SOUND.count(n); }, i * 260); }); } else if (SOUND[k]) SOUND[k](); }, 30);
+      b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit'); }); });
+    function reset(){ S = fresh(); flushing = false; hint.textContent = HINT; hint.classList.remove('on'); syncFailBtn(); syncInt(); cmpBtn.setAttribute('aria-pressed', 'false'); cmpBtn.textContent = 'Show a typical screen';
+      document.querySelectorAll('[data-net]').forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-net') === 'on' ? 'true' : 'false'); });
+      live.textContent = ''; log.innerHTML = '<li class="pk-empty">Scan something. Each event shows what the device received, how it judged it, and how it answered.</li>'; render(); }
+    document.getElementById('pk-reset').addEventListener('click', reset);
+    reset();
+  })();
+})();
+</script>
+</body>
+</html>
