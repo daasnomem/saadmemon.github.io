@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QAITI case study · Saad Memon</title>
+<meta name="description" content="How I designed QAITI, one education platform for seven kinds of user, in English and Arabic. Now in development at XLOOP.">
+<meta property="og:title" content="QAITI case study · Saad Memon">
+<meta property="og:description" content="One education platform for seven kinds of user, from ministry officials to parents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#F2F0EB; --paper2:#EAE7E0; --ink:#17171A; --ink2:#3A3A3E; --muted:#74726C; --line:#D6D2C8;
+  --sig:#B8402A;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --w:1240px; --pad:clamp(18px,4vw,48px); --col:720px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sig);outline-offset:3px;border-radius:2px}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:var(--w);margin:0 auto;padding-inline:var(--pad)}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:8px;vertical-align:1px}
+.st-dev{color:var(--sig)}
+
+.bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;height:56px;gap:24px}
+.bar .nm{white-space:nowrap;font-family:var(--serif);font-size:19px;text-decoration:none;margin-right:auto;letter-spacing:-.01em}
+.bar a.bk{font-size:14px;text-decoration:none;color:var(--ink2)}
+.bar a.bk:hover{color:var(--ink)}
+
+.top{padding-block:clamp(48px,8vw,110px) clamp(28px,4vw,48px)}
+.lab{display:flex;gap:14px;flex-wrap:wrap}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,9vw,120px);letter-spacing:-.035em;line-height:.9;margin-top:16px}
+.lead{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);line-height:1.3;letter-spacing:-.01em;max-width:32ch;margin-top:clamp(20px,3vw,32px)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(28px,4vw,48px) 0 0;border-top:1px solid var(--line)}
+.facts div{padding:12px 16px 0 0}
+.facts div+div{padding-left:16px;border-left:1px solid var(--line)}
+.facts dd{margin:6px 0 0;font-size:15px}
+@media (max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){padding-left:0;border-left:0}.facts div{padding-bottom:12px}}
+
+figure{margin:0}
+.shot{background:#fff;border:1px solid var(--line)}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:10px;max-width:70ch}
+.hero{margin-top:clamp(32px,5vw,56px)}
+
+.sec{padding-top:clamp(56px,8vw,104px)}
+.sec>.wrap>.col{max-width:var(--col)}
+.sec h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em;line-height:1.1;margin-top:10px}
+.col p{margin-top:18px;color:var(--ink2)}
+.col p b{color:var(--ink);font-weight:600}
+
+.roles{width:100%;border-collapse:collapse;margin-top:28px;font-size:15px}
+.roles th{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:left;padding:0 16px 10px 0;border-bottom:1px solid var(--ink)}
+.roles td{padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+.roles td:first-child{font-weight:500;color:var(--ink);white-space:nowrap}
+.tblw{overflow-x:auto}
+
+.flow{list-style:none;padding:0;margin:28px 0 0;counter-reset:s;border-top:1px solid var(--line)}
+.flow li{counter-increment:s;display:grid;grid-template-columns:44px 150px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px;color:var(--ink2)}
+.flow li::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:3px}
+.flow li b{color:var(--ink);font-weight:500}
+@media (max-width:640px){.flow li{grid-template-columns:34px minmax(0,1fr)}.flow li b{grid-column:2}.flow li span{grid-column:2}}
+
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(28px,4vw,44px)}
+@media (max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}}
+
+.dec{list-style:none;padding:0;margin:24px 0 0}
+.dec li{padding:16px 0;border-top:1px solid var(--line);color:var(--ink2)}
+.dec li b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+
+.cta{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:28px}
+.lnk{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.lnk:hover{color:var(--sig)}
+
+footer{background:var(--ink);color:var(--paper);padding-block:clamp(56px,8vw,96px);margin-top:clamp(72px,10vw,140px)}
+footer h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,4.4vw,56px);letter-spacing:-.025em;line-height:1.05}
+footer .ct{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:28px}
+footer .ct a{font-size:17px}
+footer .mono{color:#9A988F}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="nm" href="./">Saad Memon</a>
+    <a class="bk" href="./#qaiti">← All work</a>
+  </div>
+</header>
+
+<main>
+  <section class="wrap top" aria-labelledby="t">
+    <div class="lab"><span class="mono">Case study</span><span class="mono">Client work · XLOOP</span><span class="mono st-dev"><i class="dot"></i>In development</span></div>
+    <h1 id="t">QAITI</h1>
+    <p class="lead">A national AI-education programme for schools in Qatar, run from one platform by seven kinds of user. I designed it, built the clickable prototype and pitched it. XLOOP is now building it from that prototype.</p>
+    <dl class="facts">
+      <div><dt class="mono">My role</dt><dd>Product design, prototype, pitch</dd></div>
+      <div><dt class="mono">Users</dt><dd>7 roles, one shared record</dd></div>
+      <div><dt class="mono">Languages</dt><dd>English and Arabic, right to left</dd></div>
+      <div><dt class="mono">When</dt><dd>Autumn 2026, contract</dd></div>
+    </dl>
+    <figure class="hero">
+      <img class="shot" src="img/qaiti-teacher.jpg" alt="QAITI teacher overview: sessions to record, the week's timetable, notifications and parent messages" width="1536" height="685">
+      <figcaption>The teacher's overview. Prototype screens with dummy data; client branding obscured.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" aria-labelledby="s1">
+    <div class="wrap"><div class="col">
+      <span class="mono">01</span>
+      <h2 id="s1">The problem</h2>
+      <p>The programme brings AI courses into schools across the country. Getting one class taught touches a lot of people: the Ministry that funds and reports on it, the QAITI team that runs the platform, TIL managers who look after a portfolio of schools, a coordinator inside each school, certified teachers, students, and their parents.</p>
+      <p>Without one system, that chain runs on spreadsheets, email threads, paper sign-off sheets and follow-up calls. Each handover is a place where a roster error, a room clash or a missed session can sit unnoticed for weeks, and the Ministry only sees the result when someone writes a report.</p>
+      <p><b>The brief:</b> one platform that takes a school from onboarding to measurable results, where each person only does their own part and everyone else sees it happen.</p>
+    </div></div>
+  </section>
+
+  <section class="sec" aria-labelledby="s2">
+    <div class="wrap"><div class="col">
+      <span class="mono">02</span>
+      <h2 id="s2">Same record, seven questions</h2>
+      <p>The hard part was not any single screen. It was that seven roles look at the same students, sessions and schools and need completely different things from them. So I started from one question per role: what does this person have to act on first? Each overview answers that question and nothing else comes before it.</p>
+    </div>
+    <div class="col tblw">
+      <table class="roles">
+        <thead><tr><th>Role</th><th>What they act on first</th></tr></thead>
+        <tbody>
+          <tr><td>Ministry</td><td>Every participating school in one place: enrolment, certified teachers, completion, and cohorts falling behind target</td></tr>
+          <tr><td>Super admin</td><td>Platform health, active schools, users and anything that needs attention before schools feel it</td></tr>
+          <tr><td>TIL manager</td><td>Readiness, roster approvals, schedule conflicts and teacher time-off across their school portfolio</td></tr>
+          <tr><td>Coordinator</td><td>Their school's roster, guardian consent, credentials and proposed timetable slots</td></tr>
+          <tr><td>Teacher</td><td>Today's sessions and the delivery records they still owe</td></tr>
+          <tr><td>Student</td><td>Active courses, what's due and the next session</td></tr>
+          <tr><td>Parent</td><td>Whether their child is on pace with the course plan, and where to encourage them</td></tr>
+        </tbody>
+      </table>
+    </div></div>
+  </section>
+
+  <section class="sec" aria-labelledby="s3">
+    <div class="wrap"><div class="col">
+      <span class="mono">03</span>
+      <h2 id="s3">One school, start to finish</h2>
+      <p>I designed around the real workflow rather than around features. Every step hands off to the next role automatically.</p>
+      <ol class="flow">
+        <li><b>Onboard</b><span>The TIL manager adds a school in three short steps: details, a readiness checklist and the school coordinator.</span></li>
+        <li><b>Roster</b><span>The coordinator uploads a CSV. Missing fields and duplicate IDs are caught before anything is sent.</span></li>
+        <li><b>Approve</b><span>The TIL manager approves the roster, which locks that version and notifies the coordinator.</span></li>
+        <li><b>Access</b><span>Every approved student gets a login in one action, and guardian consent is tracked against the roster.</span></li>
+        <li><b>Schedule</b><span>The coordinator proposes slots; each is checked against rooms, the term calendar and certified teacher availability.</span></li>
+        <li><b>Deliver</b><span>After class, the teacher takes attendance and confirms delivery. This replaces paper sign-off.</span></li>
+        <li><b>Learn</b><span>Students see exactly which lessons are done and what's open; parents see progress against the plan.</span></li>
+        <li><b>Report</b><span>The Ministry sees the numbers move and can generate a briefing from live data instead of commissioning one.</span></li>
+      </ol>
+    </div>
+    <div class="pair">
+      <figure><img class="shot" src="img/qaiti-coordinator.jpg" alt="QAITI coordinator overview: students, consent records awaiting approval, credentials and timetable slots" width="1536" height="685" loading="lazy"><figcaption>Coordinator: roster, consent and slots waiting on approval.</figcaption></figure>
+      <figure><img class="shot" src="img/qaiti-ministry.jpg" alt="QAITI ministry overview: active schools, enrolment, certification, completion rate and at-risk cohorts" width="1536" height="685" loading="lazy"><figcaption>Ministry: a national view, with cohorts at risk surfaced automatically.</figcaption></figure>
+    </div></div>
+  </section>
+
+  <section class="sec" aria-labelledby="s4">
+    <div class="wrap"><div class="col">
+      <span class="mono">04</span>
+      <h2 id="s4">Design decisions</h2>
+      <ul class="dec">
+        <li><b>Catch errors where they start.</b>Rosters are validated at upload and timetable slots are checked for clashes before they're sent, so problems never reach the next person's queue.</li>
+        <li><b>One record, many views.</b>Midway through, attendance figures on different screens drifted apart. I rebuilt it so each session has one attendance record, and the teacher, coordinator, parent, student and TIL views all read from it. Nothing is counted twice or reconciled by hand.</li>
+        <li><b>Progress against the plan, not against classmates.</b>Parents see whether their child is on pace, not where they rank. It's more useful and less loaded.</li>
+        <li><b>Show risk early.</b>Cohorts falling below their completion target are flagged for the Ministry while there's still time in the term to act.</li>
+        <li><b>Access by role and scope.</b>Permissions are set per role, and each role is limited to its own schools. A new coordinator sees the right things on day one, and every action lands in an audit trail.</li>
+        <li><b>Arabic is not a translation layer.</b>The whole interface mirrors right to left with an Arabic typeface, while charts keep their left-to-right number axes so figures still read correctly.</li>
+      </ul>
+    </div>
+    <figure style="margin-top:clamp(28px,4vw,44px)">
+      <img class="shot" src="img/qaiti-arabic.jpg" alt="QAITI school coordinator overview in Arabic, mirrored right to left" width="1536" height="685" loading="lazy">
+      <figcaption>The coordinator overview in Arabic.</figcaption>
+    </figure></div>
+  </section>
+
+  <section class="sec" aria-labelledby="s5">
+    <div class="wrap"><div class="col">
+      <span class="mono">05</span>
+      <h2 id="s5">The pitch, and what happened</h2>
+      <p>Instead of a slide deck, I built a guided demo inside the prototype. It follows one school from onboarding to results across all seven roles, and every screen in it is live, so the client could stop the tour and click around at any point.</p>
+      <p>The prototype went through several rounds, from the first build in October to version 1.7.2 in November, adding things like the teacher's attendance roll, the shared attendance record and clearer overdue flags. <b>XLOOP is now building QAITI from that prototype.</b></p>
+      <p>Alongside it I explored a bolder direction for the teacher's screen, <a href="./#orbit">ORBIT</a>, which organises the day by when the teacher can actually act.</p>
+      <div class="cta">
+        <a class="lnk" href="https://claude.ai/artifact/5zYkVwSeUqGjydvNoMe7zX" target="_blank" rel="noopener">Open the clickable prototype ↗</a>
+        <a class="lnk" href="./">See all work</a>
+      </div>
+    </div></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">Contact</span>
+    <h2 style="margin-top:12px">Open to product design roles,<br>full-time or contract.</h2>
+    <div class="ct">
+      <a href="mailto:saad.upsidedown@gmail.com">saad.upsidedown@gmail.com</a>
+      <a href="https://www.linkedin.com/in/saad-memon-59429319a" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
